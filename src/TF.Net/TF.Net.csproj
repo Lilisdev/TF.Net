@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+	<!-- TF.Net: records of the v0 wire format (docs/protocol.md): lobby, player, game data, custom mods,
+	     match end report and the /ws bodies that carry them. BCL only: no PackageReference, no
+	     ProjectReference (checked by tests/TF.Net.Tests). -->
+	<PropertyGroup>
+		<TargetFramework>net10.0</TargetFramework>
+		<ImplicitUsings>enable</ImplicitUsings>
+		<Nullable>enable</Nullable>
+		<RootNamespace>TF.Net</RootNamespace>
+	</PropertyGroup>
+
+</Project>

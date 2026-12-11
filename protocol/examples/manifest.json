@@ -1,0 +1,643 @@
+{
+  "format": "tfnet-protocol examples manifest 2",
+  "examples": [
+    {
+      "file": "v0/client/KeepAlive.json",
+      "message": "KeepAlive",
+      "direction": "client",
+      "version": "v0",
+      "parse": "client",
+      "note": "A client echoes the server's KeepAlive frame unchanged, so it is {} and not []."
+    },
+    {
+      "file": "v0/client/Identify.json",
+      "message": "Identify",
+      "direction": "client",
+      "version": "v0",
+      "parse": "client"
+    },
+    {
+      "file": "v0/client/GetLobbies.json",
+      "message": "GetLobbies",
+      "direction": "client",
+      "version": "v0",
+      "parse": "client"
+    },
+    {
+      "file": "v0/client/GetLeaderboard.json",
+      "message": "GetLeaderboard",
+      "direction": "client",
+      "version": "v0",
+      "parse": "client"
+    },
+    {
+      "file": "v0/client/GetPlayerProfile.json",
+      "message": "GetPlayerProfile",
+      "direction": "client",
+      "version": "v0",
+      "parse": "client"
+    },
+    {
+      "file": "v0/client/GetPlayerProfile-rank.json",
+      "message": "GetPlayerProfile",
+      "direction": "client",
+      "version": "v0",
+      "parse": "client"
+    },
+    {
+      "file": "v0/client/CreateLobby.json",
+      "message": "CreateLobby",
+      "direction": "client",
+      "version": "v0",
+      "parse": "client"
+    },
+    {
+      "file": "v0/client/JoinLobby.json",
+      "message": "JoinLobby",
+      "direction": "client",
+      "version": "v0",
+      "parse": "client"
+    },
+    {
+      "file": "v0/client/JoinPrivate.json",
+      "message": "JoinPrivate",
+      "direction": "client",
+      "version": "v0",
+      "parse": "client"
+    },
+    {
+      "file": "v0/client/UpdatePlayer.json",
+      "message": "UpdatePlayer",
+      "direction": "client",
+      "version": "v0",
+      "parse": "client"
+    },
+    {
+      "file": "v0/client/UpdateLobbySettings.json",
+      "message": "UpdateLobbySettings",
+      "direction": "client",
+      "version": "v0",
+      "parse": "client"
+    },
+    {
+      "file": "v0/client/LeaveLobby.json",
+      "message": "LeaveLobby",
+      "direction": "client",
+      "version": "v0",
+      "parse": "client"
+    },
+    {
+      "file": "v0/client/LeaveLobby-link-lost.json",
+      "message": "LeaveLobby",
+      "direction": "client",
+      "version": "v0",
+      "parse": "client"
+    },
+    {
+      "file": "v0/client/StartLobbyChoice.json",
+      "message": "StartLobbyChoice",
+      "direction": "client",
+      "version": "v0",
+      "parse": "client"
+    },
+    {
+      "file": "v0/client/RematchLobbyChoice.json",
+      "message": "RematchLobbyChoice",
+      "direction": "client",
+      "version": "v0",
+      "parse": "client"
+    },
+    {
+      "file": "v0/client/ArcherSelectChoice.json",
+      "message": "ArcherSelectChoice",
+      "direction": "client",
+      "version": "v0",
+      "parse": "client"
+    },
+    {
+      "file": "v0/client/SeriesContinueChoice.json",
+      "message": "SeriesContinueChoice",
+      "direction": "client",
+      "version": "v0",
+      "parse": "client"
+    },
+    {
+      "file": "v0/client/SeriesPickMap.json",
+      "message": "SeriesPickMap",
+      "direction": "client",
+      "version": "v0",
+      "parse": "client"
+    },
+    {
+      "file": "v0/client/MatchEnded.json",
+      "message": "MatchEnded",
+      "direction": "client",
+      "version": "v0",
+      "parse": "client"
+    },
+    {
+      "file": "v0/client/MatchEnded-lockstep-null-checksum.json",
+      "message": "MatchEnded",
+      "direction": "client",
+      "version": "v0",
+      "parse": "client",
+      "note": "Lockstep (prediction 0): no state is ever captured, so checksum is null."
+    },
+    {
+      "file": "v0/client/EnterQuickPlay.json",
+      "message": "EnterQuickPlay",
+      "direction": "client",
+      "version": "v0",
+      "parse": "client"
+    },
+    {
+      "file": "v0/client/ExitQuickPlay.json",
+      "message": "ExitQuickPlay",
+      "direction": "client",
+      "version": "v0",
+      "parse": "client"
+    },
+    {
+      "file": "v0/client/EnterRanked.json",
+      "message": "EnterRanked",
+      "direction": "client",
+      "version": "v0",
+      "parse": "client"
+    },
+    {
+      "file": "v0/client/ExitRanked.json",
+      "message": "ExitRanked",
+      "direction": "client",
+      "version": "v0",
+      "parse": "client"
+    },
+    {
+      "file": "v0/client/SkinChunk.json",
+      "message": "SkinChunk",
+      "direction": "client",
+      "version": "v0",
+      "parse": "client"
+    },
+    {
+      "file": "v0/client/PeerMeasured.json",
+      "message": "PeerMeasured",
+      "direction": "client",
+      "version": "v0",
+      "parse": "client"
+    },
+    {
+      "file": "v0/client/SetHostEditing.json",
+      "message": "SetHostEditing",
+      "direction": "client",
+      "version": "v0",
+      "servers": "extended",
+      "parse": "client"
+    },
+    {
+      "file": "v0/client/SetSeatClosed.json",
+      "message": "SetSeatClosed",
+      "direction": "client",
+      "version": "v0",
+      "servers": "extended",
+      "parse": "client"
+    },
+    {
+      "file": "v0/client/KickSeat.json",
+      "message": "KickSeat",
+      "direction": "client",
+      "version": "v0",
+      "servers": "extended",
+      "parse": "client"
+    },
+    {
+      "file": "v0/client/RankedAccept.json",
+      "message": "RankedAccept",
+      "direction": "client",
+      "version": "v0",
+      "servers": "base-only",
+      "parse": "client-unknown"
+    },
+    {
+      "file": "v0/client/RankedNoContestOffer.json",
+      "message": "RankedNoContestOffer",
+      "direction": "client",
+      "version": "v0",
+      "servers": "base-only",
+      "parse": "client-unknown"
+    },
+    {
+      "file": "v0/client/RankedNoContestAccept.json",
+      "message": "RankedNoContestAccept",
+      "direction": "client",
+      "version": "v0",
+      "servers": "base-only",
+      "parse": "client-unknown"
+    },
+    {
+      "file": "v0/client/RankedPingReport.json",
+      "message": "RankedPingReport",
+      "direction": "client",
+      "version": "v0",
+      "servers": "base-only",
+      "parse": "client-unknown"
+    },
+    {
+      "file": "v0/client/GiveCrown.json",
+      "message": "GiveCrown",
+      "direction": "client",
+      "version": "v0",
+      "servers": "extended",
+      "parse": "client"
+    },
+    {
+      "file": "v0/client/SetVisibility.json",
+      "message": "SetVisibility",
+      "direction": "client",
+      "version": "v0",
+      "servers": "extended",
+      "parse": "client"
+    },
+    {
+      "file": "v0/client/SetJoinCode-new.json",
+      "message": "SetJoinCode",
+      "direction": "client",
+      "version": "v0",
+      "servers": "extended",
+      "parse": "client"
+    },
+    {
+      "file": "v0/client/SetJoinCode-given.json",
+      "message": "SetJoinCode",
+      "direction": "client",
+      "version": "v0",
+      "servers": "extended",
+      "parse": "client"
+    },
+    {
+      "file": "v0/client/AddBot.json",
+      "message": "AddBot",
+      "direction": "client",
+      "version": "v0",
+      "servers": "extended",
+      "parse": "client"
+    },
+    {
+      "file": "v0/client/RemoveBot.json",
+      "message": "RemoveBot",
+      "direction": "client",
+      "version": "v0",
+      "servers": "extended",
+      "parse": "client"
+    },
+    {
+      "file": "v0/client/EnterQuickPlay-opponents.json",
+      "message": "EnterQuickPlay",
+      "direction": "client",
+      "version": "v0",
+      "servers": "extended",
+      "parse": "client"
+    },
+    {
+      "file": "v0/client/MatchEnded-bot.json",
+      "message": "MatchEnded",
+      "direction": "client",
+      "version": "v0",
+      "servers": "extended",
+      "parse": "client",
+      "note": "Bot match: no state is captured and no stats are kept, so frame, checksum, stats and tower are null."
+    },
+    {
+      "file": "v0/server/KeepAlive.json",
+      "message": "KeepAlive",
+      "direction": "server",
+      "version": "v0",
+      "parse": "server"
+    },
+    {
+      "file": "v0/server/UpdateRequired.json",
+      "message": "UpdateRequired",
+      "direction": "server",
+      "version": "v0",
+      "parse": "server"
+    },
+    {
+      "file": "v0/server/Notice.json",
+      "message": "Notice",
+      "direction": "server",
+      "version": "v0",
+      "parse": "server"
+    },
+    {
+      "file": "v0/server/GetLobbiesResponse.json",
+      "message": "GetLobbiesResponse",
+      "direction": "server",
+      "version": "v0",
+      "parse": "server"
+    },
+    {
+      "file": "v0/server/CreateLobbyResponse.json",
+      "message": "CreateLobbyResponse",
+      "direction": "server",
+      "version": "v0",
+      "parse": "server"
+    },
+    {
+      "file": "v0/server/CreateLobbyResponse-refused.json",
+      "message": "CreateLobbyResponse",
+      "direction": "server",
+      "version": "v0",
+      "parse": "server"
+    },
+    {
+      "file": "v0/server/JoinLobbyResponse.json",
+      "message": "JoinLobbyResponse",
+      "direction": "server",
+      "version": "v0",
+      "parse": "server"
+    },
+    {
+      "file": "v0/server/JoinLobbyResponse-full.json",
+      "message": "JoinLobbyResponse",
+      "direction": "server",
+      "version": "v0",
+      "parse": "server"
+    },
+    {
+      "file": "v0/server/PrivateJoinResult.json",
+      "message": "PrivateJoinResult",
+      "direction": "server",
+      "version": "v0",
+      "parse": "server"
+    },
+    {
+      "file": "v0/server/PrivateJoinResult-invalid.json",
+      "message": "PrivateJoinResult",
+      "direction": "server",
+      "version": "v0",
+      "parse": "server"
+    },
+    {
+      "file": "v0/server/LobbyUpdate.json",
+      "message": "LobbyUpdate",
+      "direction": "server",
+      "version": "v0",
+      "parse": "server"
+    },
+    {
+      "file": "v0/server/LobbyUpdate-end-game-votes.json",
+      "message": "LobbyUpdate",
+      "direction": "server",
+      "version": "v0",
+      "parse": "server"
+    },
+    {
+      "file": "v0/server/LobbyUpdate-series.json",
+      "message": "LobbyUpdate",
+      "direction": "server",
+      "version": "v0",
+      "parse": "server"
+    },
+    {
+      "file": "v0/server/QuickPlayMatchFound-bot.json",
+      "message": "QuickPlayMatchFound",
+      "direction": "server",
+      "version": "v0",
+      "parse": "server"
+    },
+    {
+      "file": "v0/server/LeaveLobbyResponse.json",
+      "message": "LeaveLobbyResponse",
+      "direction": "server",
+      "version": "v0",
+      "parse": "server"
+    },
+    {
+      "file": "v0/server/StartLobby.json",
+      "message": "StartLobby",
+      "direction": "server",
+      "version": "v0",
+      "parse": "server"
+    },
+    {
+      "file": "v0/server/RematchLobby.json",
+      "message": "RematchLobby",
+      "direction": "server",
+      "version": "v0",
+      "parse": "server"
+    },
+    {
+      "file": "v0/server/ArcherSelectLobby.json",
+      "message": "ArcherSelectLobby",
+      "direction": "server",
+      "version": "v0",
+      "parse": "server"
+    },
+    {
+      "file": "v0/server/SeriesLobby.json",
+      "message": "SeriesLobby",
+      "direction": "server",
+      "version": "v0",
+      "parse": "server"
+    },
+    {
+      "file": "v0/server/QuickPlayStatus.json",
+      "message": "QuickPlayStatus",
+      "direction": "server",
+      "version": "v0",
+      "parse": "server"
+    },
+    {
+      "file": "v0/server/QuickPlayStatus-refused.json",
+      "message": "QuickPlayStatus",
+      "direction": "server",
+      "version": "v0",
+      "parse": "server"
+    },
+    {
+      "file": "v0/server/RankedStatus-unavailable.json",
+      "message": "RankedStatus",
+      "direction": "server",
+      "version": "v0",
+      "parse": "server"
+    },
+    {
+      "file": "v0/server/RankedMatchFound.json",
+      "message": "RankedMatchFound",
+      "direction": "server",
+      "version": "v0",
+      "servers": "base-only",
+      "parse": "server"
+    },
+    {
+      "file": "v0/server/RankedReady.json",
+      "message": "RankedReady",
+      "direction": "server",
+      "version": "v0",
+      "servers": "base-only",
+      "parse": "server"
+    },
+    {
+      "file": "v0/server/SpectatorJoined.json",
+      "message": "SpectatorJoined",
+      "direction": "server",
+      "version": "v0",
+      "parse": "server"
+    },
+    {
+      "file": "v0/server/SkinChunk.json",
+      "message": "SkinChunk",
+      "direction": "server",
+      "version": "v0",
+      "parse": "server"
+    },
+    {
+      "file": "v0/server/KickedFromLobby.json",
+      "message": "KickedFromLobby",
+      "direction": "server",
+      "version": "v0",
+      "parse": "server"
+    },
+    {
+      "file": "v0/server/Leaderboard.json",
+      "message": "Leaderboard",
+      "direction": "server",
+      "version": "v0",
+      "parse": "server"
+    },
+    {
+      "file": "v0/server/PlayerProfile.json",
+      "message": "PlayerProfile",
+      "direction": "server",
+      "version": "v0",
+      "parse": "server"
+    },
+    {
+      "file": "v0/server/PlayerProfile-unidentified.json",
+      "message": "PlayerProfile",
+      "direction": "server",
+      "version": "v0",
+      "parse": "server"
+    },
+    {
+      "file": "v0/server/RankedConfirm.json",
+      "message": "RankedConfirm",
+      "direction": "server",
+      "version": "v0",
+      "servers": "base-only",
+      "parse": "none"
+    },
+    {
+      "file": "v0/server/RankedNoContestOffered.json",
+      "message": "RankedNoContestOffered",
+      "direction": "server",
+      "version": "v0",
+      "servers": "base-only",
+      "parse": "none"
+    },
+    {
+      "file": "v0/signaling/request-KeepAlive.json",
+      "message": "KeepAlive",
+      "direction": "signaling-request",
+      "version": "v0",
+      "parse": "signaling-request"
+    },
+    {
+      "file": "v0/signaling/request-Signal-offer.json",
+      "message": "Signal",
+      "direction": "signaling-request",
+      "version": "v0",
+      "parse": "signaling-request"
+    },
+    {
+      "file": "v0/signaling/request-Signal-ice.json",
+      "message": "Signal",
+      "direction": "signaling-request",
+      "version": "v0",
+      "parse": "signaling-request"
+    },
+    {
+      "file": "v0/signaling/event-IdAssigned.json",
+      "message": "IdAssigned",
+      "direction": "signaling-event",
+      "version": "v0",
+      "parse": "signaling-event"
+    },
+    {
+      "file": "v0/signaling/event-NewPeer.json",
+      "message": "NewPeer",
+      "direction": "signaling-event",
+      "version": "v0",
+      "parse": "signaling-event"
+    },
+    {
+      "file": "v0/signaling/event-PeerLeft.json",
+      "message": "PeerLeft",
+      "direction": "signaling-event",
+      "version": "v0",
+      "parse": "signaling-event"
+    },
+    {
+      "file": "v0/signaling/event-Signal-answer.json",
+      "message": "Signal",
+      "direction": "signaling-event",
+      "version": "v0",
+      "parse": "signaling-event"
+    },
+    {
+      "file": "v0/relay/event-Welcome.json",
+      "message": "Welcome",
+      "direction": "relay-event",
+      "version": "v0",
+      "parse": "relay-event"
+    },
+    {
+      "file": "v0/relay/event-UdpConfirmed.json",
+      "message": "UdpConfirmed",
+      "direction": "relay-event",
+      "version": "v0",
+      "parse": "relay-event"
+    },
+    {
+      "file": "v0/relay/event-PeerConnected.json",
+      "message": "PeerConnected",
+      "direction": "relay-event",
+      "version": "v0",
+      "parse": "relay-event"
+    },
+    {
+      "file": "v0/relay/event-PeerDisconnected.json",
+      "message": "PeerDisconnected",
+      "direction": "relay-event",
+      "version": "v0",
+      "parse": "relay-event"
+    },
+    {
+      "file": "v0/relay/event-SpectatorsFull.json",
+      "message": "SpectatorsFull",
+      "direction": "relay-event",
+      "version": "v0",
+      "parse": "relay-event"
+    },
+    {
+      "file": "v0/relay/udp-hello.json",
+      "message": "UdpDatagram",
+      "direction": "relay-udp",
+      "version": "v0",
+      "parse": "relay-udp"
+    },
+    {
+      "file": "v0/relay/udp-game-upstream.json",
+      "message": "UdpDatagram",
+      "direction": "relay-udp",
+      "version": "v0",
+      "parse": "relay-udp"
+    },
+    {
+      "file": "v0/relay/udp-game-downstream.json",
+      "message": "UdpDatagram",
+      "direction": "relay-udp",
+      "version": "v0",
+      "parse": "relay-udp"
+    }
+  ]
+}
