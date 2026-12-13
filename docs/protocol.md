@@ -471,6 +471,18 @@ would detect this.
 
 ---
 
+### 9.8 Co-op (quest) matches
+
+Co-op needs no message of its own: it is a lobby like any other, and the mode says which game is
+played. In `Lobby.GameData`, `Mode` is the match mode and `MapId` the level; for a quest co-op lobby
+`Mode` is the quest mode and `MapId` indexes the quest levels, `Seed` seeding the level.
+
+The start is what makes both peers play the same game: every member receives the same `Mode`,
+`MapId`, `Seed` and the same seat/archer assignment (the host decides, as for versus). A peer that
+started a quest with its own idea of the seats or archers diverges within a few hundred frames — the
+in-match checksum (§9.4) reports it, and the fix is always on the start's content, never on the
+level.
+
 ## 14. Conformance
 
 An implementation conforms to v0 when it passes, against `protocol/`:
