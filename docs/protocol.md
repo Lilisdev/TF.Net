@@ -50,6 +50,8 @@ protocol/
     relay-udp.json           relay UDP datagrams, as test vectors
   examples/v0/               one JSON file per message case, plus examples/manifest.json
   conformance/validate_examples.py   checks every example against its schema
+  vectors/v0/                game-state test vectors: the captured bytes (.bin) and their checksum (.json)
+  conformance/check_vectors.py       checks each vector's size and SHA-256 (§9.5)
 ```
 
 `examples/manifest.json` (format `tfnet-protocol examples manifest 2`) lists every example with these keys:
@@ -445,6 +447,12 @@ when no state was captured (lockstep captures nothing); `scores`, `stats`, `towe
 end** — at the end of a co-op game, an extended client sends `MatchEnded{frame}` only. The server compares
 the reports as described in §7: checksums only at equal `frame`, `null` agrees with anything, a difference
 is logged. Clients never compare checksums from `MatchEnded`.
+
+**Test vector.** `protocol/vectors/v0/match-end-state-versus-lms.bin` is a state captured at the
+result of an online Versus match (Last Man Standing, 2 players), identical on both peers of the match;
+its `.json` gives its size and its `checksum` (`0A3E3526…D91B78`, 1400 bytes).
+`conformance/check_vectors.py` recomputes it. The bytes name the loaded mods and the level, so another
+client setup produces other bytes: the vector checks the checksum rule, not a client's state.
 
 ### 9.6 Netplay settings
 

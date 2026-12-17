@@ -1,0 +1,12 @@
+{
+  "format": "tfnet state vector 1",
+  "file": "match-end-state-versus-lms.bin",
+  "bytes": 1400,
+  "sha256": "0A3E3526648CF2791BCBC8077256A84B37195A20B25FE6D847FF3EA245D91B78",
+  "encoding": "TF.State/0 game state, as TF.State's CaptureGameState returns it (MessagePack)",
+  "checksum_rule": "MatchEnded.checksum (section 9.5): SHA-256 of these bytes, uppercase hex",
+  "captured": "at the Versus match result (VersusMatchResults), Last Man Standing, 2 players, tower Flight, online lockstep session",
+  "frame": 0,
+  "peers": "captured on both peers of the same match: identical bytes, identical checksum",
+  "note": "A lockstep session captures nothing itself (MatchEnded.checksum is null there, section 9.5); this capture is the one a rollback client would have made of the same state. The state names the loaded mods (here one mod with no state), so a client with other mods produces other bytes."
+}
