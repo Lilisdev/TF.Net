@@ -23,8 +23,8 @@ def key(seed):
 
 
 def sign(k, data):
-    # RFC 6979 deterministic signatures are not exposed by this library: vectors check verification only.
-    r, s = decode_dss_signature(k.sign(data, ec.ECDSA(hashes.SHA256())))
+    # RFC 6979 deterministic nonces: the same input always gives the same signature.
+    r, s = decode_dss_signature(k.sign(data, ec.ECDSA(hashes.SHA256(), deterministic_signing=True)))
     return r.to_bytes(32, 'big') + s.to_bytes(32, 'big')
 
 
@@ -120,7 +120,7 @@ write('examples/http/index.json', {"tfnet": "index/1", "servers": [{"id": server
 # Vectors: inputs and expected outputs, recomputable by any implementation.
 datagram_input = bytes([1, 1]) + hashlib.sha256(match.encode()).digest()[:4] + bytes([0]) + (120).to_bytes(4, 'big') + bytes([2]) + bytes([0x01, 0x00, 0x00, 0x02, 0x01, 0x00, 0x00, 0x03])
 write('vectors/vectors.json', {
-    "note": "Test keys only. Signatures are random-nonce ECDSA: implementations check that they verify, and recompute every hash.",
+    "note": "Test keys only. Signatures use RFC 6979 deterministic nonces; any valid signature is accepted, so implementations check that these verify and recompute every hash.",
     "identify": {"server_id": server_id.hex(), "challenge": b64(challenge), "key": b64(player_pub), "signature": b64(sig),
                  "signed_bytes": b64(b'tfnet1/identify' + server_id + challenge), "player_id": player_id},
     "card": {"envelope": env, "server_id": server_id.hex()},
