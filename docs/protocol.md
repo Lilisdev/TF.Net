@@ -5,8 +5,9 @@ read as in RFC 2119 and RFC 8174 when, and only when, they appear in capitals.
 
 ## 1. At a glance
 
-TF.Net lets the copies of one game on several devices play a match together. It does not know the
-game: rules, choices, inputs, states and results are **opaque bytes or JSON** that the game defines.
+TF.Net lets the copies of one game on several devices play a match together. It is **network
+communication only**: it never simulates, predicts or computes game state. Rules, choices, inputs,
+state hashes and results are **opaque bytes or JSON** that the game defines and computes.
 
 ```text
  device A                       server                        device B
@@ -291,7 +292,7 @@ SHA-256 of the UTF-8 `match` string, and `from (1)` = sender peer.
 | --- | --- |
 | `1` INPUT | `first_tick (4)`, `count (1)`, then `count` × (`seats × input_bytes`), seats in the sender's `peers[].seats` order |
 | `2` ACK | `tick (4)`: the highest tick up to which every input from the receiver is held |
-| `3` STATE | `tick (4)`, `hash (8)`: the first 8 bytes of SHA-256 of the game's state at a confirmed tick |
+| `3` STATE | `tick (4)`, `hash (8)`: a hash of its state the **game** computed at a confirmed tick (8 bytes); TF.Net only carries and compares it |
 | `4` PING / `5` PONG | `nonce (4)`, `sent_ms (4)` |
 | `6` QUIT | `reason (1)` |
 
