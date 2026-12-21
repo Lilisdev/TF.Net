@@ -17,7 +17,7 @@ A server has an ECDSA P-256 key pair; keys are sent as the 65-byte uncompressed 
 {
   "tfnet": "card/1",
   "key": "…(P-256 public key, base64url)",
-  "sequence": 1766275200,
+  "sequence": 1797811200,
   "issued": "2026-12-21T00:00:00Z",
   "expires": "2027-01-20T00:00:00Z",
   "name": "EXAMPLE",

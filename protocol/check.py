@@ -103,6 +103,10 @@ if not verify(unb64(card['key']), unb64(c['envelope']['signature']), b'tfnet1/ca
     fail('card: signature does not verify')
 if hashlib.sha256(unb64(card['key'])).digest()[:16].hex() != c['server_id']:
     fail('card: server_id')
+import datetime  # noqa: E402
+issued = datetime.datetime.fromisoformat(card['issued'].replace('Z', '+00:00'))
+if card['sequence'] != int(issued.timestamp()):
+    fail('card: sequence is not the Unix time of issued (discovery.md §2 rule 4)')
 for e in validators['card.json'].iter_errors(card):
     fail(f'card: {e.message[:160]}')
 

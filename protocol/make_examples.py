@@ -100,7 +100,7 @@ write('examples/server/match.peer_lost.json', {"type": "match.peer_lost", "match
 write('examples/server/match.end.json', {"type": "match.end", "match": match, "outcome": {"winner": 0}, "scores": [{"seat": 0, "score": 5}, {"seat": 2, "score": 3}], "rated": True})
 write('examples/server/signal.json', {"type": "signal", "match": match, "from": 0, "data": {"sdp": "v=0…", "kind": "offer"}})
 write('examples/server/relay.ticket.json', {"type": "relay.ticket", "re": 13, "match": match, "udp": "relay.example:7000", "token": b64(bytes(range(16))), "expires_s": 3600})
-write('examples/server/turn.credentials.json', {"type": "turn.credentials", "re": 14, "urls": ["turns:turn.example:5349?transport=tcp"], "username": f"1766275800:{match}", "credential": "c2VjcmV0", "ttl_s": 600})
+write('examples/server/turn.credentials.json', {"type": "turn.credentials", "re": 14, "urls": ["turns:turn.example:5349?transport=tcp"], "username": f"1797811800:{match}", "credential": "c2VjcmV0", "ttl_s": 600})
 write('examples/server/leaderboard.json', {"type": "leaderboard", "re": 15, "queue": "ranked", "rows": [{"rank": 1, "player_id": player_id, "name": "LILI", "rating": 1612.4, "deviation": 61.2, "matches": 48}]})
 write('examples/server/profile.json', {"type": "profile", "re": 16, "player_id": player_id, "name": "LILI", "ratings": {"ranked": {"rating": 1612.4, "deviation": 61.2, "matches": 48}}})
 
@@ -109,7 +109,7 @@ write('examples/http/capabilities.json', {"tfnet": 1, "server_id": server_id.hex
     "games": [{"id": "example-game", "versions": ["1.4"]}],
     "features": {"lobbies": True, "queues": ["casual", "ranked"], "relay": True, "turn": False, "spectators": 4, "server_bots": ["example-bot@3"], "reports": True, "leaderboard": True, "rating": "glicko2"},
     "limits": {"frame_bytes": 65536, "messages_per_second": 20, "local_players": 4, "seats": 8, "report_bytes": 8388608, "report_days": 30}})
-card = {"tfnet": "card/1", "key": b64(server_pub), "sequence": 1766275200, "issued": "2026-12-21T00:00:00Z", "expires": "2027-01-20T00:00:00Z",
+card = {"tfnet": "card/1", "key": b64(server_pub), "sequence": 1797811200, "issued": "2026-12-21T00:00:00Z", "expires": "2027-01-20T00:00:00Z",
         "name": "EXAMPLE", "capabilities": "https://play.example/.well-known/tfnet", "region": "FR", "contact": "https://play.example/about", "successor": None}
 card_bytes = json.dumps(card, separators=(',', ':')).encode()
 write('examples/http/card.json', card)
