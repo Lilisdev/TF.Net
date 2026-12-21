@@ -1,0 +1,10 @@
+{
+  "type": "lobby.update",
+  "id": 7,
+  "revision": 12,
+  "rules": {
+    "mode": "versus",
+    "map": 3,
+    "rounds": 5
+  }
+}

@@ -1,0 +1,91 @@
+{
+  "type": "match.prepare",
+  "match": "BwcHBwcHBwcHBwcHBwcHBw",
+  "seed": "9876543210123456789",
+  "rules": {
+    "mode": "versus",
+    "map": 3,
+    "rounds": 5
+  },
+  "rules_hash": "NCPIEHf7MzQwI_Jz2U5gxKZfjCq_b5PVGshweUe88n8",
+  "seats": [
+    {
+      "seat": 0,
+      "kind": "human",
+      "device": "d1",
+      "player_id": "f2282c439f0c5b118568eb86127461c0",
+      "name": "LILI",
+      "local": 0,
+      "choice": {
+        "character": 2
+      },
+      "ready": true
+    },
+    {
+      "seat": 1,
+      "kind": "human",
+      "device": "d1",
+      "name": "LILI+1",
+      "local": 1,
+      "choice": {
+        "character": 5
+      },
+      "ready": true
+    },
+    {
+      "seat": 2,
+      "kind": "human",
+      "device": "d2",
+      "name": "ROBIN",
+      "local": 0,
+      "choice": {
+        "character": 0
+      },
+      "ready": true
+    },
+    {
+      "seat": 3,
+      "kind": "bot",
+      "device": "server",
+      "bot": "example-bot@3",
+      "name": "BOT",
+      "ready": true
+    }
+  ],
+  "peers": [
+    {
+      "peer": 0,
+      "device": "d1",
+      "seats": [
+        0,
+        1
+      ]
+    },
+    {
+      "peer": 1,
+      "device": "d2",
+      "seats": [
+        2
+      ]
+    },
+    {
+      "peer": 2,
+      "device": "server",
+      "seats": [
+        3
+      ]
+    }
+  ],
+  "input": {
+    "mode": "rollback",
+    "tick_hz": 60,
+    "input_bytes": 2,
+    "delay": 2,
+    "max_prediction": 8,
+    "state_every": 60
+  },
+  "link": {
+    "relay": true,
+    "direct": true
+  }
+}

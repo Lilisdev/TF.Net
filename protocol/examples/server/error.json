@@ -1,0 +1,6 @@
+{
+  "type": "error",
+  "re": 5,
+  "code": "lobby_full",
+  "message": "no free seat"
+}

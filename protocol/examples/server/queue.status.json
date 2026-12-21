@@ -1,0 +1,6 @@
+{
+  "type": "queue.status",
+  "queue": "ranked",
+  "waiting_s": 12,
+  "estimate_s": 30
+}

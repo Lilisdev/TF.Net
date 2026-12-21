@@ -1,0 +1,17 @@
+{
+  "type": "hello",
+  "id": 1,
+  "tfnet": [
+    1
+  ],
+  "game": {
+    "id": "example-game",
+    "version": "1.4",
+    "build": "b7c1e0"
+  },
+  "features": [
+    "relay",
+    "spectators"
+  ],
+  "resume": null
+}

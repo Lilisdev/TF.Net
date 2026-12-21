@@ -1,0 +1,18 @@
+{
+  "type": "lobby.list.result",
+  "re": 4,
+  "lobbies": [
+    {
+      "lobby": "AgICAgICAgICAgICAgICAg",
+      "name": "ROBIN",
+      "rules": {
+        "mode": "versus",
+        "map": 3,
+        "rounds": 5
+      },
+      "seats_used": 2,
+      "seats": 4,
+      "spectators": 0
+    }
+  ]
+}

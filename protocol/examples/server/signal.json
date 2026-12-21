@@ -1,0 +1,9 @@
+{
+  "type": "signal",
+  "match": "BwcHBwcHBwcHBwcHBwcHBw",
+  "from": 0,
+  "data": {
+    "sdp": "v=0…",
+    "kind": "offer"
+  }
+}

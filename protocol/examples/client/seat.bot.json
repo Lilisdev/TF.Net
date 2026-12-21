@@ -1,0 +1,7 @@
+{
+  "type": "seat.bot",
+  "id": 9,
+  "seat": 3,
+  "bot": "example-bot@3",
+  "where": "server"
+}

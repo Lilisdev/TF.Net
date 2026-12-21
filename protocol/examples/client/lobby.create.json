@@ -1,0 +1,21 @@
+{
+  "type": "lobby.create",
+  "id": 3,
+  "visibility": "private",
+  "rules": {
+    "mode": "versus",
+    "map": 3,
+    "rounds": 5
+  },
+  "seats": 4,
+  "players": [
+    {
+      "local": 0,
+      "player_id": "f2282c439f0c5b118568eb86127461c0"
+    },
+    {
+      "local": 1,
+      "name": "LILI+1"
+    }
+  ]
+}

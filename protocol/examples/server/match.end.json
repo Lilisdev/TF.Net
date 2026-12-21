@@ -1,0 +1,18 @@
+{
+  "type": "match.end",
+  "match": "BwcHBwcHBwcHBwcHBwcHBw",
+  "outcome": {
+    "winner": 0
+  },
+  "scores": [
+    {
+      "seat": 0,
+      "score": 5
+    },
+    {
+      "seat": 2,
+      "score": 3
+    }
+  ],
+  "rated": true
+}

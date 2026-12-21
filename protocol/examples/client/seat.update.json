@@ -1,0 +1,9 @@
+{
+  "type": "seat.update",
+  "id": 8,
+  "seat": 0,
+  "choice": {
+    "character": 2
+  },
+  "ready": true
+}

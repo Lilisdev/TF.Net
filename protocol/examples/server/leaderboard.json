@@ -1,0 +1,15 @@
+{
+  "type": "leaderboard",
+  "re": 15,
+  "queue": "ranked",
+  "rows": [
+    {
+      "rank": 1,
+      "player_id": "f2282c439f0c5b118568eb86127461c0",
+      "name": "LILI",
+      "rating": 1612.4,
+      "deviation": 61.2,
+      "matches": 48
+    }
+  ]
+}

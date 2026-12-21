@@ -1,0 +1,8 @@
+{
+  "type": "relay.ticket",
+  "re": 13,
+  "match": "BwcHBwcHBwcHBwcHBwcHBw",
+  "udp": "relay.example:7000",
+  "token": "AAECAwQFBgcICQoLDA0ODw",
+  "expires_s": 3600
+}

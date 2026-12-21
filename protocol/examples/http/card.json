@@ -1,0 +1,12 @@
+{
+  "tfnet": "card/1",
+  "key": "BGfEAWaWX5ZIW6cwDPdReu-3XA7xNLVPezZEi47T6LpNfxTWL1lkyzx1iEe_QJb1A566WzF4HjFAM0n5BQNusgo",
+  "sequence": 1766275200,
+  "issued": "2026-12-21T00:00:00Z",
+  "expires": "2027-01-20T00:00:00Z",
+  "name": "EXAMPLE",
+  "capabilities": "https://play.example/.well-known/tfnet",
+  "region": "FR",
+  "contact": "https://play.example/about",
+  "successor": null
+}

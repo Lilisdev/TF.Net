@@ -1,0 +1,9 @@
+{
+  "tfnet": "index/1",
+  "servers": [
+    {
+      "id": "c866801fa25611c867497e43c6b75182",
+      "card": "/ipns/k51qzi5uqu5dexample/card.json"
+    }
+  ]
+}
