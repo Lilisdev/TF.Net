@@ -1,0 +1,10 @@
+bin/
+obj/
+target/
+TestResults/
+__pycache__/
+*.pyc
+.venv/
+.idea/
+.vscode/
+*.swp
