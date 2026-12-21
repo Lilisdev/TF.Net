@@ -25,7 +25,7 @@ inputs, states and results are opaque data the game defines.
 
 ## Quick start
 
-Prerequisites: .NET 10 SDK, Rust 1.85 or newer, Python 3.10 or newer with `jsonschema`.
+Prerequisites: .NET 10 SDK (pinned by `global.json`), Rust 1.85 (pinned by `server/rust-toolchain.toml`), Python 3.10 or newer with `jsonschema`.
 
 ```sh
 python3 -m pip install -r protocol/requirements.txt
