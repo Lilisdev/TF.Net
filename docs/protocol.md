@@ -62,7 +62,7 @@ Discovery of servers (signed server cards, IPFS indexes) is in [discovery.md](di
   "ws": "wss://play.example/tfnet/1",
   "games": [{ "id": "example-game", "versions": ["1.4"] }],
   "features": { "lobbies": true, "queues": ["casual", "ranked"], "relay": true, "turn": false,
-                "spectators": 4, "server_bots": false, "reports": true, "leaderboard": true },
+                "spectators": 4, "server_bots": ["example-bot@3"], "reports": true, "leaderboard": true },
   "limits": { "frame_bytes": 65536, "messages_per_second": 20, "local_players": 4, "seats": 8 }
 }
 ```
@@ -185,6 +185,17 @@ its datagrams (§9 sends one input per seat).
 
 A changed `rules` sets every `ready` to `false`.
 
+### 5.4 Bots
+
+A bot is one more controller on a seat; TF.Net does not know how it decides.
+
+- **On a device** (`where: "device"`): the device runs the bot and sends its inputs like any local
+  player's (§9). The seat's `device` is that device.
+- **On the server** (`where: "server"`): the host asks for one of the bots the server lists in
+  `features.server_bots`; the server answers `not_found` for any other. The server runs it as a peer of
+  its own (`device: "server"` in `match.prepare.peers`): it joins the agreement (§7), exchanges inputs
+  over the relay (§8.2) and sends no `match.result`. A server bot never changes a human rating (§10).
+
 ## 6. Queues (matchmaking)
 
 `queue.join{queue, rules_hash, players}` puts the device's players in a queue the server announced.
@@ -215,7 +226,7 @@ every player MUST be identified (§4.2).
    differs or a peer is silent for 10 s, `match.abort{match, reason}` and the lobby reopens.
 
 - The seed is drawn by the server from a cryptographic generator, new for every match.
-- Server-hosted bots are peers too (`device: "server"`).
+- Server-hosted bots are peers too (`device: "server"`, §5.4); the server computes their agreement itself.
 - Nothing in the lobby changes until `match.end` (§10).
 
 ## 8. Peer link

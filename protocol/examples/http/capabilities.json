@@ -20,7 +20,9 @@
     "relay": true,
     "turn": false,
     "spectators": 4,
-    "server_bots": false,
+    "server_bots": [
+      "example-bot@3"
+    ],
     "reports": true,
     "leaderboard": true,
     "rating": "glicko2"

@@ -107,7 +107,7 @@ write('examples/server/profile.json', {"type": "profile", "re": 16, "player_id":
 # HTTP documents (capabilities, card, index).
 write('examples/http/capabilities.json', {"tfnet": 1, "server_id": server_id.hex(), "name": "EXAMPLE", "ws": "wss://play.example/tfnet/1",
     "games": [{"id": "example-game", "versions": ["1.4"]}],
-    "features": {"lobbies": True, "queues": ["casual", "ranked"], "relay": True, "turn": False, "spectators": 4, "server_bots": False, "reports": True, "leaderboard": True, "rating": "glicko2"},
+    "features": {"lobbies": True, "queues": ["casual", "ranked"], "relay": True, "turn": False, "spectators": 4, "server_bots": ["example-bot@3"], "reports": True, "leaderboard": True, "rating": "glicko2"},
     "limits": {"frame_bytes": 65536, "messages_per_second": 20, "local_players": 4, "seats": 8, "report_bytes": 8388608, "report_days": 30}})
 card = {"tfnet": "card/1", "key": b64(server_pub), "sequence": 1766275200, "issued": "2026-12-21T00:00:00Z", "expires": "2027-01-20T00:00:00Z",
         "name": "EXAMPLE", "capabilities": "https://play.example/.well-known/tfnet", "region": "FR", "contact": "https://play.example/about", "successor": None}
