@@ -1,0 +1,19 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://tfnet.invalid/1/envelope.json",
+ "title": "Signed card envelope",
+ "type": "object",
+ "required": [
+  "card",
+  "signature"
+ ],
+ "properties": {
+  "card": {
+   "$ref": "common.json#/$defs/b64"
+  },
+  "signature": {
+   "$ref": "common.json#/$defs/b64"
+  }
+ },
+ "additionalProperties": false
+}

@@ -1,0 +1,69 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://tfnet.invalid/1/card.json",
+ "title": "Server card (discovery.md \u00a72), the signed bytes",
+ "type": "object",
+ "required": [
+  "tfnet",
+  "key",
+  "sequence",
+  "issued",
+  "expires",
+  "name",
+  "capabilities"
+ ],
+ "properties": {
+  "tfnet": {
+   "const": "card/1"
+  },
+  "key": {
+   "$ref": "common.json#/$defs/b64"
+  },
+  "sequence": {
+   "type": "integer",
+   "minimum": 0
+  },
+  "issued": {
+   "type": "string",
+   "format": "date-time"
+  },
+  "expires": {
+   "type": "string",
+   "format": "date-time"
+  },
+  "name": {
+   "anyOf": [
+    {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 32
+    },
+    {
+     "type": "null"
+    }
+   ]
+  },
+  "capabilities": {
+   "type": "string",
+   "pattern": "^https://[^/?#@]+/\\.well-known/tfnet$"
+  },
+  "region": {
+   "type": "string",
+   "pattern": "^[A-Z]{2}$"
+  },
+  "contact": {
+   "type": "string",
+   "pattern": "^https://"
+  },
+  "successor": {
+   "anyOf": [
+    {
+     "$ref": "common.json#/$defs/b64"
+    },
+    {
+     "type": "null"
+    }
+   ]
+  }
+ }
+}

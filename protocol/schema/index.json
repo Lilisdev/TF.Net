@@ -1,0 +1,36 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://tfnet.invalid/1/index.json",
+ "title": "Server index (discovery.md \u00a73)",
+ "type": "object",
+ "required": [
+  "tfnet",
+  "servers"
+ ],
+ "properties": {
+  "tfnet": {
+   "const": "index/1"
+  },
+  "servers": {
+   "type": "array",
+   "maxItems": 512,
+   "items": {
+    "type": "object",
+    "required": [
+     "id",
+     "card"
+    ],
+    "properties": {
+     "id": {
+      "$ref": "common.json#/$defs/hex128"
+     },
+     "card": {
+      "type": "string",
+      "pattern": "^(/ipns/|/ipfs/|https://)",
+      "maxLength": 255
+     }
+    }
+   }
+  }
+ }
+}
