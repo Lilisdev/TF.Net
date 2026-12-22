@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- TF.Net 1 peer library: what devices send each other during a match, the §9 input exchange and the
+       §8.2 relay client (protocols/protocol.md). BCL only: no PackageReference, no ProjectReference. -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <RootNamespace>TfNet.Peer</RootNamespace>
+    <AssemblyName>TfNet.Peer</AssemblyName>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <IsAotCompatible>true</IsAotCompatible>
+    <IsTrimmable>true</IsTrimmable>
+    <Deterministic>true</Deterministic>
+    <Version>1.0.0-draft.2</Version>
+    <PackageId>TfNet.Peer</PackageId>
+    <Authors>TF.Net contributors</Authors>
+    <Description>Peer library for TF.Net 1, an open network protocol for online game matches: the input datagrams devices exchange during a match (rollback or lockstep) and the relay client. It carries opaque game data and never simulates game state.</Description>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <RepositoryUrl>https://github.com/Lilisdev/TF.Net</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+    <PackageTags>netcode;multiplayer;rollback;lockstep;relay</PackageTags>
+  </PropertyGroup>
+
+</Project>

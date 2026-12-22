@@ -1,0 +1,30 @@
+{
+  "type": "lobby.create",
+  "id": 3,
+  "visibility": "private",
+  "rules": {
+    "mode": "versus",
+    "map": 3,
+    "rounds": 5
+  },
+  "input": {
+    "mode": "rollback",
+    "tick_hz": 60,
+    "input_bytes": 2,
+    "neutral": "AAA",
+    "delay": 2,
+    "max_prediction": 8,
+    "state_every": 60
+  },
+  "seats": 4,
+  "players": [
+    {
+      "local": 0,
+      "identified": true
+    },
+    {
+      "local": 1,
+      "name": "LILI+1"
+    }
+  ]
+}

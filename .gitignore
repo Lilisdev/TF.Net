@@ -8,3 +8,5 @@ __pycache__/
 .idea/
 .vscode/
 *.swp
+data/
+*.key

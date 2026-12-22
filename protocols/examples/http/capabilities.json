@@ -1,0 +1,54 @@
+{
+  "tfnet": [
+    1
+  ],
+  "server_id": "c866801fa25611c867497e43c6b75182",
+  "name": "EXAMPLE",
+  "ws": "wss://play.example/tfnet/1",
+  "games": [
+    {
+      "id": "example-game",
+      "versions": [
+        "1.4"
+      ]
+    }
+  ],
+  "features": {
+    "lobbies": true,
+    "queues": [
+      {
+        "name": "ranked",
+        "game": "example-game",
+        "players": 2,
+        "rated": true,
+        "input": {
+          "mode": "rollback",
+          "tick_hz": 60,
+          "input_bytes": 2,
+          "neutral": "AAA",
+          "delay": 2,
+          "max_prediction": 8,
+          "state_every": 60
+        }
+      }
+    ],
+    "relay": true,
+    "turn": false,
+    "direct": true,
+    "spectators": 4,
+    "server_bots": [
+      "example-bot@3"
+    ],
+    "reports": true,
+    "leaderboard": true,
+    "rating": "glicko2"
+  },
+  "limits": {
+    "frame_bytes": 65536,
+    "messages_per_second": 20,
+    "local_players": 4,
+    "seats": 8,
+    "report_bytes": 1048576,
+    "report_days": 30
+  }
+}

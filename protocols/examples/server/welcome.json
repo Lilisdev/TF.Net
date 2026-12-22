@@ -1,0 +1,16 @@
+{
+  "type": "welcome",
+  "re": 1,
+  "tfnet": 1,
+  "session": "AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8",
+  "challenge": "LdAL134CIs7YgmZUganB2fkHMJ0W4F7QB6HqY5KEd6k",
+  "heartbeat_s": 5,
+  "resume_s": 30,
+  "features": [
+    "lobbies",
+    "relay",
+    "direct"
+  ],
+  "key": "BGfEAWaWX5ZIW6cwDPdReu-3XA7xNLVPezZEi47T6LpNfxTWL1lkyzx1iEe_QJb1A566WzF4HjFAM0n5BQNusgo",
+  "proof": "bkqO-dEPqc_-vFqpUGcV5VPH6vGE7JWHAbslQHU2pktVtPdapfqTnaBUsTukuOzbfu-_k2lV78OB9sMFUSmqsw"
+}

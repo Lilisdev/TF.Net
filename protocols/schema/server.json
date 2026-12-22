@@ -1,0 +1,903 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://tfnet.invalid/1/server.json",
+ "title": "TF.Net 1 server to client message",
+ "type": "object",
+ "required": [
+  "type"
+ ],
+ "properties": {
+  "type": {
+   "enum": [
+    "error",
+    "identified",
+    "leaderboard",
+    "lobby.left",
+    "lobby.list.result",
+    "lobby.state",
+    "match.abort",
+    "match.drop",
+    "match.end",
+    "match.go",
+    "match.prepare",
+    "ok",
+    "profile",
+    "queue.status",
+    "relay.ticket",
+    "signal",
+    "turn.credentials",
+    "welcome"
+   ]
+  }
+ },
+ "allOf": [
+  {
+   "if": {
+    "properties": {
+     "type": {
+      "const": "welcome"
+     }
+    }
+   },
+   "then": {
+    "type": "object",
+    "required": [
+     "type",
+     "tfnet",
+     "session",
+     "challenge",
+     "heartbeat_s",
+     "resume_s",
+     "features",
+     "key",
+     "proof"
+    ],
+    "properties": {
+     "type": {
+      "const": "welcome"
+     },
+     "tfnet": {
+      "type": "integer"
+     },
+     "session": {
+      "$ref": "common.json#/$defs/b32"
+     },
+     "challenge": {
+      "$ref": "common.json#/$defs/b32"
+     },
+     "heartbeat_s": {
+      "type": "integer",
+      "minimum": 1
+     },
+     "resume_s": {
+      "type": "integer",
+      "minimum": 0
+     },
+     "features": {
+      "type": "array",
+      "items": {
+       "$ref": "common.json#/$defs/feature"
+      }
+     },
+     "re": {
+      "$ref": "common.json#/$defs/u32"
+     },
+     "key": {
+      "$ref": "common.json#/$defs/key"
+     },
+     "proof": {
+      "$ref": "common.json#/$defs/sig"
+     }
+    }
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "type": {
+      "const": "identified"
+     }
+    }
+   },
+   "then": {
+    "type": "object",
+    "required": [
+     "type",
+     "player_id"
+    ],
+    "properties": {
+     "type": {
+      "const": "identified"
+     },
+     "re": {
+      "$ref": "common.json#/$defs/u32"
+     },
+     "player_id": {
+      "$ref": "common.json#/$defs/hex128"
+     }
+    }
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "type": {
+      "const": "error"
+     }
+    }
+   },
+   "then": {
+    "type": "object",
+    "required": [
+     "type",
+     "code"
+    ],
+    "properties": {
+     "type": {
+      "const": "error"
+     },
+     "re": {
+      "$ref": "common.json#/$defs/u32"
+     },
+     "code": {
+      "enum": [
+       "unknown_type",
+       "bad_message",
+       "feature_off",
+       "version_unsupported",
+       "game_unsupported",
+       "rate_limited",
+       "too_large",
+       "busy",
+       "not_allowed",
+       "bad_signature",
+       "replaced",
+       "not_found",
+       "lobby_full",
+       "wrong_code",
+       "wrong_state",
+       "stale_revision",
+       "bad_rules",
+       "bad_input"
+      ]
+     },
+     "message": {
+      "type": "string"
+     },
+     "retry_after_s": {
+      "$ref": "common.json#/$defs/u32"
+     }
+    }
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "type": {
+      "const": "lobby.state"
+     }
+    }
+   },
+   "then": {
+    "type": "object",
+    "required": [
+     "type",
+     "lobby",
+     "revision",
+     "host",
+     "visibility",
+     "rules",
+     "rules_hash",
+     "seats",
+     "spectators",
+     "you",
+     "input"
+    ],
+    "properties": {
+     "type": {
+      "const": "lobby.state"
+     },
+     "lobby": {
+      "$ref": "common.json#/$defs/uid"
+     },
+     "revision": {
+      "$ref": "common.json#/$defs/u32"
+     },
+     "host": {
+      "$ref": "common.json#/$defs/device"
+     },
+     "visibility": {
+      "enum": [
+       "public",
+       "private"
+      ]
+     },
+     "code": {
+      "anyOf": [
+       {
+        "type": "string",
+        "pattern": "^[ABCDEFGHJKMNPQRSTUVWXYZ23456789]{6,16}$"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "rules": {
+      "$ref": "common.json#/$defs/opaque"
+     },
+     "rules_hash": {
+      "$ref": "common.json#/$defs/b64"
+     },
+     "seats": {
+      "type": "array",
+      "items": {
+       "$ref": "common.json#/$defs/seat"
+      }
+     },
+     "spectators": {
+      "type": "integer",
+      "minimum": 0
+     },
+     "re": {
+      "$ref": "common.json#/$defs/u32"
+     },
+     "you": {
+      "anyOf": [
+       {
+        "$ref": "common.json#/$defs/device"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "input": {
+      "$ref": "common.json#/$defs/input"
+     }
+    }
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "type": {
+      "const": "lobby.list.result"
+     }
+    }
+   },
+   "then": {
+    "type": "object",
+    "required": [
+     "type",
+     "lobbies"
+    ],
+    "properties": {
+     "type": {
+      "const": "lobby.list.result"
+     },
+     "re": {
+      "$ref": "common.json#/$defs/u32"
+     },
+     "lobbies": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "required": [
+        "lobby",
+        "name",
+        "seats_used",
+        "seats",
+        "spectators"
+       ],
+       "properties": {
+        "lobby": {
+         "$ref": "common.json#/$defs/uid"
+        },
+        "name": {
+         "$ref": "common.json#/$defs/name"
+        },
+        "rules": {
+         "$ref": "common.json#/$defs/opaque"
+        },
+        "seats_used": {
+         "type": "integer"
+        },
+        "seats": {
+         "type": "integer"
+        },
+        "spectators": {
+         "type": "integer"
+        }
+       },
+       "additionalProperties": false
+      }
+     }
+    }
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "type": {
+      "const": "queue.status"
+     }
+    }
+   },
+   "then": {
+    "type": "object",
+    "required": [
+     "type",
+     "queue",
+     "waiting_s"
+    ],
+    "properties": {
+     "type": {
+      "const": "queue.status"
+     },
+     "queue": {
+      "type": "string"
+     },
+     "waiting_s": {
+      "$ref": "common.json#/$defs/u32"
+     },
+     "estimate_s": {
+      "$ref": "common.json#/$defs/u32"
+     },
+     "re": {
+      "$ref": "common.json#/$defs/u32"
+     }
+    }
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "type": {
+      "const": "match.prepare"
+     }
+    }
+   },
+   "then": {
+    "type": "object",
+    "required": [
+     "type",
+     "match",
+     "seed",
+     "rules",
+     "rules_hash",
+     "seats",
+     "peers",
+     "input",
+     "link",
+     "game",
+     "self"
+    ],
+    "properties": {
+     "type": {
+      "const": "match.prepare"
+     },
+     "match": {
+      "$ref": "common.json#/$defs/uid"
+     },
+     "seed": {
+      "$ref": "common.json#/$defs/u64"
+     },
+     "rules": {
+      "$ref": "common.json#/$defs/opaque"
+     },
+     "rules_hash": {
+      "$ref": "common.json#/$defs/b64"
+     },
+     "seats": {
+      "type": "array",
+      "items": {
+       "$ref": "common.json#/$defs/seat"
+      }
+     },
+     "peers": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+       "$ref": "common.json#/$defs/peer"
+      }
+     },
+     "input": {
+      "$ref": "common.json#/$defs/input"
+     },
+     "link": {
+      "type": "object",
+      "properties": {
+       "relay": {
+        "type": "boolean"
+       },
+       "direct": {
+        "type": "boolean"
+       }
+      }
+     },
+     "re": {
+      "$ref": "common.json#/$defs/u32"
+     },
+     "game": {
+      "$ref": "common.json#/$defs/game"
+     },
+     "self": {
+      "anyOf": [
+       {
+        "$ref": "common.json#/$defs/peer_no"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "type": {
+      "const": "match.go"
+     }
+    }
+   },
+   "then": {
+    "type": "object",
+    "required": [
+     "type",
+     "match"
+    ],
+    "properties": {
+     "type": {
+      "const": "match.go"
+     },
+     "match": {
+      "$ref": "common.json#/$defs/uid"
+     },
+     "report_token": {
+      "$ref": "common.json#/$defs/b24"
+     },
+     "re": {
+      "$ref": "common.json#/$defs/u32"
+     }
+    }
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "type": {
+      "const": "match.abort"
+     }
+    }
+   },
+   "then": {
+    "type": "object",
+    "required": [
+     "type",
+     "match",
+     "reason"
+    ],
+    "properties": {
+     "type": {
+      "const": "match.abort"
+     },
+     "match": {
+      "$ref": "common.json#/$defs/uid"
+     },
+     "reason": {
+      "enum": [
+       "agreement",
+       "reject",
+       "timeout",
+       "link",
+       "left"
+      ]
+     },
+     "re": {
+      "$ref": "common.json#/$defs/u32"
+     }
+    }
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "type": {
+      "const": "match.end"
+     }
+    }
+   },
+   "then": {
+    "type": "object",
+    "required": [
+     "type",
+     "match",
+     "rated"
+    ],
+    "properties": {
+     "type": {
+      "const": "match.end"
+     },
+     "match": {
+      "$ref": "common.json#/$defs/uid"
+     },
+     "outcome": {
+      "$ref": "common.json#/$defs/opaque"
+     },
+     "rated": {
+      "type": "boolean"
+     },
+     "disputed": {
+      "type": "boolean"
+     },
+     "re": {
+      "$ref": "common.json#/$defs/u32"
+     },
+     "places": {
+      "$ref": "common.json#/$defs/places"
+     }
+    },
+    "if": {
+     "properties": {
+      "disputed": {
+       "const": true
+      }
+     },
+     "required": [
+      "disputed"
+     ]
+    },
+    "then": {
+     "properties": {
+      "rated": {
+       "const": false
+      }
+     },
+     "not": {
+      "anyOf": [
+       {
+        "required": [
+         "outcome"
+        ]
+       },
+       {
+        "required": [
+         "places"
+        ]
+       }
+      ]
+     }
+    },
+    "else": {
+     "required": [
+      "outcome",
+      "places"
+     ]
+    }
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "type": {
+      "const": "signal"
+     }
+    }
+   },
+   "then": {
+    "type": "object",
+    "required": [
+     "type",
+     "match",
+     "from",
+     "data"
+    ],
+    "properties": {
+     "type": {
+      "const": "signal"
+     },
+     "match": {
+      "$ref": "common.json#/$defs/uid"
+     },
+     "from": {
+      "$ref": "common.json#/$defs/peer_no"
+     },
+     "data": {
+      "$ref": "common.json#/$defs/opaque"
+     },
+     "re": {
+      "$ref": "common.json#/$defs/u32"
+     }
+    }
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "type": {
+      "const": "relay.ticket"
+     }
+    }
+   },
+   "then": {
+    "type": "object",
+    "required": [
+     "type",
+     "match",
+     "udp",
+     "token",
+     "expires_s"
+    ],
+    "properties": {
+     "type": {
+      "const": "relay.ticket"
+     },
+     "re": {
+      "$ref": "common.json#/$defs/u32"
+     },
+     "match": {
+      "$ref": "common.json#/$defs/uid"
+     },
+     "udp": {
+      "type": "string",
+      "maxLength": 255
+     },
+     "token": {
+      "$ref": "common.json#/$defs/b16"
+     },
+     "expires_s": {
+      "$ref": "common.json#/$defs/u32"
+     }
+    }
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "type": {
+      "const": "turn.credentials"
+     }
+    }
+   },
+   "then": {
+    "type": "object",
+    "required": [
+     "type",
+     "urls",
+     "username",
+     "credential",
+     "ttl_s"
+    ],
+    "properties": {
+     "type": {
+      "const": "turn.credentials"
+     },
+     "re": {
+      "$ref": "common.json#/$defs/u32"
+     },
+     "urls": {
+      "type": "array",
+      "items": {
+       "type": "string",
+       "pattern": "^turns?:"
+      }
+     },
+     "username": {
+      "type": "string",
+      "pattern": "^[0-9]{1,12}:[A-Za-z0-9_-]{22}$"
+     },
+     "credential": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9+/]{27}=$",
+      "description": "standard padded base64 of HMAC-SHA1 (TURN REST)"
+     },
+     "ttl_s": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 600
+     }
+    }
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "type": {
+      "const": "leaderboard"
+     }
+    }
+   },
+   "then": {
+    "type": "object",
+    "required": [
+     "type",
+     "queue",
+     "rows"
+    ],
+    "properties": {
+     "type": {
+      "const": "leaderboard"
+     },
+     "re": {
+      "$ref": "common.json#/$defs/u32"
+     },
+     "queue": {
+      "type": "string"
+     },
+     "rows": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "required": [
+        "rank",
+        "player_id",
+        "name",
+        "rating"
+       ],
+       "properties": {
+        "rank": {
+         "type": "integer"
+        },
+        "player_id": {
+         "$ref": "common.json#/$defs/hex128"
+        },
+        "name": {
+         "$ref": "common.json#/$defs/name"
+        },
+        "rating": {
+         "type": "number"
+        },
+        "deviation": {
+         "type": "number"
+        },
+        "matches": {
+         "type": "integer"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "type": {
+      "const": "profile"
+     }
+    }
+   },
+   "then": {
+    "type": "object",
+    "required": [
+     "type",
+     "player_id",
+     "name",
+     "ratings"
+    ],
+    "properties": {
+     "type": {
+      "const": "profile"
+     },
+     "re": {
+      "$ref": "common.json#/$defs/u32"
+     },
+     "player_id": {
+      "$ref": "common.json#/$defs/hex128"
+     },
+     "name": {
+      "$ref": "common.json#/$defs/name"
+     },
+     "ratings": {
+      "type": "object"
+     }
+    }
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "type": {
+      "const": "ok"
+     }
+    }
+   },
+   "then": {
+    "type": "object",
+    "required": [
+     "type",
+     "re"
+    ],
+    "properties": {
+     "type": {
+      "const": "ok"
+     },
+     "re": {
+      "$ref": "common.json#/$defs/u32"
+     }
+    }
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "type": {
+      "const": "lobby.left"
+     }
+    }
+   },
+   "then": {
+    "type": "object",
+    "required": [
+     "type",
+     "lobby",
+     "reason"
+    ],
+    "properties": {
+     "type": {
+      "const": "lobby.left"
+     },
+     "lobby": {
+      "$ref": "common.json#/$defs/uid"
+     },
+     "reason": {
+      "enum": [
+       "left",
+       "kicked",
+       "closed"
+      ]
+     },
+     "re": {
+      "$ref": "common.json#/$defs/u32"
+     }
+    }
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "type": {
+      "const": "match.drop"
+     }
+    }
+   },
+   "then": {
+    "type": "object",
+    "required": [
+     "type",
+     "match",
+     "peer",
+     "from_tick",
+     "first_tick",
+     "inputs"
+    ],
+    "properties": {
+     "type": {
+      "const": "match.drop"
+     },
+     "match": {
+      "$ref": "common.json#/$defs/uid"
+     },
+     "peer": {
+      "$ref": "common.json#/$defs/peer_no"
+     },
+     "from_tick": {
+      "$ref": "common.json#/$defs/u32"
+     },
+     "first_tick": {
+      "$ref": "common.json#/$defs/u32"
+     },
+     "inputs": {
+      "$ref": "common.json#/$defs/b64"
+     },
+     "re": {
+      "$ref": "common.json#/$defs/u32"
+     }
+    }
+   }
+  }
+ ]
+}

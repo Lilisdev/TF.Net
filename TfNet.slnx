@@ -1,0 +1,10 @@
+<Solution>
+  <Folder Name="/peerlib/">
+    <Project Path="peerlib/src/TfNet.Peer/TfNet.Peer.csproj" />
+    <Project Path="peerlib/tests/TfNet.Peer.Tests/TfNet.Peer.Tests.csproj" />
+  </Folder>
+  <Folder Name="/clientlib/">
+    <Project Path="clientlib/src/TfNet.Client/TfNet.Client.csproj" />
+    <Project Path="clientlib/tests/TfNet.Client.Tests/TfNet.Client.Tests.csproj" />
+  </Folder>
+</Solution>

@@ -1,0 +1,16 @@
+{
+  "type": "queue.join",
+  "id": 11,
+  "queue": "ranked",
+  "rules": {
+    "mode": "versus",
+    "map": 3,
+    "rounds": 5
+  },
+  "players": [
+    {
+      "local": 0,
+      "identified": true
+    }
+  ]
+}

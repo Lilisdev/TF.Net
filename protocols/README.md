@@ -1,0 +1,16 @@
+# protocols
+
+The TF.Net specification and everything needed to check an implementation against it.
+
+| file | what |
+| --- | --- |
+| [protocol.md](protocol.md) | the protocol: capabilities, session, lobbies, queues, match start, peer link, input exchange, end of match |
+| [discovery.md](discovery.md) | finding servers: self-signed server cards, untrusted indexes on IPFS or HTTPS |
+| `schema/` | JSON Schema (2020-12) of every message and discovery document |
+| `examples/` | one valid example per message |
+| `vectors/vectors.json` | recomputable test vectors: signatures, hashes, agreement, datagram and relay bytes, JSON that must be refused |
+| `check.py` | checks all of the above (`pip install -r requirements.txt`, then `python3 check.py`) |
+| `make_examples.py` | regenerates `examples/` and `vectors/` from fixed test keys |
+
+A change to the protocol updates the document, the schema, an example and, when bytes or hashes are
+involved, a vector, in the same pull request.

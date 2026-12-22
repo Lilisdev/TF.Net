@@ -1,0 +1,27 @@
+{
+  "type": "match.result",
+  "match": "BwcHBwcHBwcHBwcHBwcHBw",
+  "tick": 9123,
+  "outcome": {
+    "winner": 0
+  },
+  "places": [
+    {
+      "seat": 0,
+      "place": 1
+    },
+    {
+      "seat": 1,
+      "place": 3
+    },
+    {
+      "seat": 2,
+      "place": 2
+    },
+    {
+      "seat": 3,
+      "place": 3
+    }
+  ],
+  "state_hash": "AAECAwQFBgc"
+}

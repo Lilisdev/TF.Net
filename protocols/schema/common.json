@@ -1,0 +1,333 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://tfnet.invalid/1/common.json",
+ "title": "TF.Net 1 shared definitions",
+ "$defs": {
+  "hex128": {
+   "type": "string",
+   "pattern": "^[0-9a-f]{32}$"
+  },
+  "uid": {
+   "type": "string",
+   "pattern": "^[A-Za-z0-9_-]{22}$",
+   "description": "16 random bytes, base64url without padding"
+  },
+  "b64": {
+   "type": "string",
+   "pattern": "^[A-Za-z0-9_-]*$",
+   "description": "base64url without padding"
+  },
+  "u64": {
+   "type": "string",
+   "pattern": "^(0|[1-9][0-9]{0,19})$",
+   "description": "64-bit unsigned integer as a decimal string, at most 18446744073709551615"
+  },
+  "u32": {
+   "type": "integer",
+   "minimum": 0,
+   "maximum": 4294967295
+  },
+  "name": {
+   "type": "string",
+   "minLength": 1,
+   "maxLength": 16,
+   "pattern": "^[^\\u0000-\\u001f\\u007f-\\u009f\\u00ad\\u061c\\u180e\\u200b-\\u200f\\u202a-\\u202e\\u2060-\\u2064\\u2066-\\u206f\\ufeff\\ufff9-\\ufffb]+$",
+   "description": "protocol.md §2: NFC, no control or format character"
+  },
+  "device": {
+   "type": "string",
+   "pattern": "^(d[0-9]{1,3}|server)$"
+  },
+  "opaque": {
+   "description": "defined by the game, opaque to TF.Net"
+  },
+  "seat": {
+   "type": "object",
+   "required": [
+    "seat",
+    "kind"
+   ],
+   "properties": {
+    "seat": {
+     "$ref": "common.json#/$defs/seat_no"
+    },
+    "kind": {
+     "enum": [
+      "human",
+      "bot",
+      "empty"
+     ]
+    },
+    "device": {
+     "$ref": "#/$defs/device"
+    },
+    "player_id": {
+     "$ref": "#/$defs/hex128"
+    },
+    "name": {
+     "$ref": "#/$defs/name"
+    },
+    "local": {
+     "type": "integer",
+     "minimum": 0,
+     "maximum": 15
+    },
+    "bot": {
+     "type": "string",
+     "maxLength": 64
+    },
+    "choice": {
+     "$ref": "#/$defs/opaque"
+    },
+    "ready": {
+     "type": "boolean"
+    }
+   },
+   "allOf": [
+    {
+     "if": {
+      "properties": {
+       "kind": {
+        "const": "human"
+       }
+      }
+     },
+     "then": {
+      "required": [
+       "device",
+       "local",
+       "name",
+       "ready"
+      ]
+     }
+    },
+    {
+     "if": {
+      "properties": {
+       "kind": {
+        "const": "bot"
+       }
+      }
+     },
+     "then": {
+      "required": [
+       "device",
+       "bot",
+       "name",
+       "ready"
+      ]
+     }
+    }
+   ]
+  },
+  "local_player": {
+   "type": "object",
+   "required": [
+    "local"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "local": {
+     "type": "integer",
+     "minimum": 0,
+     "maximum": 15
+    },
+    "identified": {
+     "type": "boolean"
+    },
+    "name": {
+     "$ref": "common.json#/$defs/name"
+    }
+   }
+  },
+  "input": {
+   "type": "object",
+   "required": [
+    "mode",
+    "tick_hz",
+    "input_bytes",
+    "delay",
+    "max_prediction",
+    "state_every",
+    "neutral"
+   ],
+   "properties": {
+    "mode": {
+     "enum": [
+      "rollback",
+      "lockstep"
+     ]
+    },
+    "tick_hz": {
+     "type": "integer",
+     "minimum": 1,
+     "maximum": 1000
+    },
+    "input_bytes": {
+     "type": "integer",
+     "minimum": 1,
+     "maximum": 64
+    },
+    "delay": {
+     "type": "integer",
+     "minimum": 0,
+     "maximum": 30
+    },
+    "max_prediction": {
+     "type": "integer",
+     "minimum": 0,
+     "maximum": 32
+    },
+    "state_every": {
+     "type": "integer",
+     "minimum": 1,
+     "maximum": 65535
+    },
+    "neutral": {
+     "type": "string",
+     "pattern": "^[A-Za-z0-9_-]{2,86}$",
+     "description": "input_bytes bytes, base64url: no input"
+    }
+   },
+   "if": {
+    "properties": {
+     "mode": {
+      "const": "lockstep"
+     }
+    }
+   },
+   "then": {
+    "properties": {
+     "max_prediction": {
+      "const": 0
+     }
+    }
+   }
+  },
+  "b8": {
+   "type": "string",
+   "pattern": "^[A-Za-z0-9_-]{11}$",
+   "description": "8 bytes, base64url without padding"
+  },
+  "b16": {
+   "type": "string",
+   "pattern": "^[A-Za-z0-9_-]{22}$",
+   "description": "16 bytes, base64url without padding"
+  },
+  "b24": {
+   "type": "string",
+   "pattern": "^[A-Za-z0-9_-]{32}$",
+   "description": "24 bytes, base64url without padding"
+  },
+  "b32": {
+   "type": "string",
+   "pattern": "^[A-Za-z0-9_-]{43}$",
+   "description": "32 bytes, base64url without padding"
+  },
+  "sig": {
+   "type": "string",
+   "pattern": "^[A-Za-z0-9_-]{86}$",
+   "description": "64 bytes, base64url without padding"
+  },
+  "key": {
+   "type": "string",
+   "pattern": "^[A-Za-z0-9_-]{87}$",
+   "description": "65 bytes, base64url without padding"
+  },
+  "seat_no": {
+   "type": "integer",
+   "minimum": 0,
+   "maximum": 63
+  },
+  "peer_no": {
+   "type": "integer",
+   "minimum": 0,
+   "maximum": 63
+  },
+  "game": {
+   "type": "object",
+   "required": [
+    "id",
+    "version",
+    "build"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "id": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 64
+    },
+    "version": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 32
+    },
+    "build": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 128
+    }
+   }
+  },
+  "peer": {
+   "type": "object",
+   "required": [
+    "peer",
+    "device",
+    "seats"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "peer": {
+     "$ref": "common.json#/$defs/peer_no"
+    },
+    "device": {
+     "$ref": "common.json#/$defs/device"
+    },
+    "seats": {
+     "type": "array",
+     "minItems": 1,
+     "items": {
+      "$ref": "common.json#/$defs/seat_no"
+     }
+    }
+   }
+  },
+  "feature": {
+   "enum": [
+    "lobbies",
+    "queues",
+    "relay",
+    "turn",
+    "direct",
+    "spectators",
+    "server_bots",
+    "reports",
+    "leaderboard"
+   ]
+  },
+  "places": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "seat",
+     "place"
+    ],
+    "additionalProperties": false,
+    "properties": {
+     "seat": {
+      "$ref": "#/$defs/seat_no"
+     },
+     "place": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 64
+     }
+    }
+   },
+   "description": "one per non-empty seat, sorted by seat; 1 = first, equal places = tie (protocol.md §10)"
+  }
+ }
+}

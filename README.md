@@ -2,66 +2,78 @@
 
 An open protocol for online matches between copies of a game: servers, lobbies, matchmaking, a relay,
 and the input exchange between devices (rollback or lockstep). It does not know any game: rules,
-inputs, states and results are opaque data the game defines.
+inputs, states and results are opaque data the game defines and computes.
 
-**Status: draft, version 1.** Licence: [MIT](LICENSE).
+**Status: draft 2, version 1.** Licence: [MIT](LICENSE).
 
-## Read
-
-1. [docs/protocol.md](docs/protocol.md): the protocol, starting with a one-page overview.
-2. [docs/discovery.md](docs/discovery.md): finding servers without a central list (signed server
-   cards, indexes on IPFS or HTTPS).
-
-## What is here
+## Layout
 
 | folder | what |
 | --- | --- |
-| `docs/` | the specification |
-| `protocol/` | JSON schemas, examples and test vectors (checked by `protocol/check.py`) |
-| `src/TfNet/` | C# client library (.NET 10, no dependency outside the .NET base library) |
-| `tests/TfNet.Tests/` | end-to-end tests of the C# library, through its public API only |
-| `server/` | Rust reference server; every feature can be turned off |
-| `docs/notes/` | how each implementation reads the open points of the draft, and its mutation tests |
+| [`protocols/`](protocols/) | the specification ([protocol.md](protocols/protocol.md), [discovery.md](protocols/discovery.md)), JSON schemas, examples, test vectors and their checker |
+| [`peerlib/`](peerlib/) | C# library `TfNet.Peer`: what devices send each other during a match (input datagrams, relay client) |
+| [`clientlib/`](clientlib/) | C# library `TfNet.Client`: talking to a server (discovery, session, lobbies, queues, match agreement); uses `peerlib` |
+| [`serverapp/`](serverapp/) | the Rust reference server; every feature can be turned off |
+
+Start with [protocols/protocol.md §1](protocols/protocol.md): one page with the whole flow.
 
 ## Quick start
 
-Prerequisites: .NET 10 SDK (pinned by `global.json`), Rust 1.85 (pinned by `server/rust-toolchain.toml`), Python 3.10 or newer with `jsonschema`.
+Prerequisites: .NET 10 SDK (pinned by `global.json`), Rust 1.85 (pinned by
+`serverapp/rust-toolchain.toml`), Python 3.10 or newer.
 
 ```sh
-python3 -m pip install -r protocol/requirements.txt
-python3 protocol/check.py                       # schemas, examples, vectors
-dotnet test tests/TfNet.Tests -c Release
-cargo test --manifest-path server/Cargo.toml
+python3 -m pip install -r protocols/requirements.txt
+python3 protocols/check.py                     # schemas, examples, vectors
+dotnet test TfNet.slnx -c Release              # both C# libraries
+cargo test --manifest-path serverapp/Cargo.toml
 ```
 
-Run the server (all features on), or turn some off:
+Run the server:
 
 ```sh
-cargo run --manifest-path server/Cargo.toml -- --listen 127.0.0.1:8080
-TFNET_FEATURES=-ranked,-reports cargo run --manifest-path server/Cargo.toml
+cargo run --manifest-path serverapp/Cargo.toml -- --listen 127.0.0.1:8080
+TFNET_FEATURES=-queues,-reports cargo run --manifest-path serverapp/Cargo.toml -- --listen 127.0.0.1:8080
 ```
 
-## Using the C# library
+The server speaks plain HTTP and WebSocket and keeps its signing key in its data folder (by default
+under `~/.local/share/tfnet-server`). In production put it behind a TLS proxy and give its public
+address with `--public-ws wss://host/tfnet/1`; clients only connect over `wss://`. `--help` lists
+every option.
+
+## Using the C# libraries
 
 ```csharp
 using TfNet;
 
-using var client = new TfNetClient(new TfNetClientOptions());
-await foreach (var server in client.DiscoverAsync(["/ipns/k51q…/index.json"]))
-    Console.WriteLine($"{server.Name} {server.Id[..8]} {(server.Verified ? "verified" : server.Problem)}");
+using var client = new TfNetClient(new TfNetClientOptions { SequenceStore = myStore });
+var servers = await client.DiscoverAsync(["/ipns/k51q…/index.json"]);
+foreach (var s in servers)
+    Console.WriteLine($"{s.Name} {s.Id[..8]} {(s.Verified ? "verified" : s.Problem)}");
 ```
 
-The library is built in layers: the public API (`TfNet`) drives use cases, which reach the network only
-through ports implemented by adapters (HTTPS, WebSocket, UDP). Logs go through `ITfNetLog`; traces and
-metrics use the .NET `ActivitySource` and `Meter` named `TfNet`. Nothing logs addresses, secrets or
-player names.
+`myStore` keeps server card sequence numbers across restarts (discovery.md §2 rule 4); the default
+store forgets them. For a local test server set `AllowPrivateAddresses = true`.
 
-## In a game mod
+Both libraries use only the .NET base library. They are built in layers: a public API by feature,
+use cases that reach the network only through ports, and HTTPS, WebSocket and UDP adapters. Public
+types are in `TfNet.Peer` (peerlib) and in `TfNet`, `TfNet.Discovery` and `TfNet.Session` (clientlib).
+Logs go through `TfNet.Peer.ITfNetLog`, shared by both; traces and metrics use the .NET
+`ActivitySource` and `Meter` named `TfNet`.
+Nothing logs addresses, secrets, tokens or player names.
 
-TF.Net is a plain library: reference the `TfNet` package and ship `TfNet.dll` in your mod's folder.
-It has no game code and no shared state, so each mod carries its own copy; no extra mod to install.
+**In a game mod**: build the libraries (`dotnet pack TfNet.slnx -c Release` gives `TfNet.Peer` and
+`TfNet.Client` packages), reference both DLLs (`TfNet.Client.dll` needs `TfNet.Peer.dll`) and
+ship them in your mod's folder. They hold no game code and no shared state, so each mod carries its own
+copy; there is no extra mod to install.
+
+## Security
+
+Please report vulnerabilities privately, through GitHub's "Report a vulnerability" on this repository,
+not in a public issue. The protocol's threat model is in [protocols/protocol.md §13](protocols/protocol.md).
 
 ## Contributing
 
 Issues and pull requests are welcome. A change to the protocol updates the document, the schema, an
-example and a test in the same pull request.
+example and a test in the same pull request. Each implementation lists, in its own `NOTES.md`, how it
+reads what the specification leaves to implementations, and the faults its tests were checked against.

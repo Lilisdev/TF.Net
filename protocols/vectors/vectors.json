@@ -1,0 +1,181 @@
+{
+  "note": "Test keys only. Signatures use RFC 6979 deterministic nonces; any valid signature is accepted, so implementations check that these verify and recompute every hash.",
+  "identify": {
+    "server_id": "c866801fa25611c867497e43c6b75182",
+    "challenge": "LdAL134CIs7YgmZUganB2fkHMJ0W4F7QB6HqY5KEd6k",
+    "key": "BCM8Cq3MeKtbMCVdT10gnshllNPB1n9HNFHV-rkshqfw0ReUxQ-6unm4M9ADOpeF-HBrHrwQmaIVyeGbsZr5mD0",
+    "signature": "Y-kMc84ipoleDeFhX5-YBKz9pZiYeVFaC7XSC2Dp0QkZMC0VUf7c1ibqHLtsHd-Y-IH6mXJnTMF_zu2WBHWGaw",
+    "signed_bytes": "dGZuZXQxL2lkZW50aWZ5yGaAH6JWEchnSX5DxrdRgi3QC9d-AiLO2IJmVIGpwdn5BzCdFuBe0Aeh6mOShHep",
+    "player_id": "f2282c439f0c5b118568eb86127461c0"
+  },
+  "server_proof": {
+    "key": "BGfEAWaWX5ZIW6cwDPdReu-3XA7xNLVPezZEi47T6LpNfxTWL1lkyzx1iEe_QJb1A566WzF4HjFAM0n5BQNusgo",
+    "server_id": "c866801fa25611c867497e43c6b75182",
+    "nonce": "eDd7UldXtJRCf4kBT5fXmSjzk40U61HiD7XeyYNOswQ",
+    "ws": "wss://play.example/tfnet/1",
+    "proof": "bkqO-dEPqc_-vFqpUGcV5VPH6vGE7JWHAbslQHU2pktVtPdapfqTnaBUsTukuOzbfu-_k2lV78OB9sMFUSmqsw",
+    "signed_bytes": "dGZuZXQxL3NlcnZlcng3e1JXV7SUQn-JAU-X15ko85ONFOtR4g-13smDTrMEFhXeWICTuxmVOFFxuJyD7jSBxzOlrZVPKYugWGJRaXc"
+  },
+  "card": {
+    "envelope": {
+      "card": "eyJ0Zm5ldCI6ImNhcmQvMSIsImtleSI6IkJHZkVBV2FXWDVaSVc2Y3dEUGRSZXUtM1hBN3hOTFZQZXpaRWk0N1Q2THBOZnhUV0wxbGt5engxaUVlX1FKYjFBNTY2V3pGNEhqRkFNMG41QlFOdXNnbyIsInNlcXVlbmNlIjoxNzk3ODExMjAwLCJpc3N1ZWQiOiIyMDI2LTEyLTIxVDAwOjAwOjAwWiIsImV4cGlyZXMiOiIyMDI3LTAxLTIwVDAwOjAwOjAwWiIsIm5hbWUiOiJFWEFNUExFIiwiY2FwYWJpbGl0aWVzIjoiaHR0cHM6Ly9wbGF5LmV4YW1wbGUvLndlbGwta25vd24vdGZuZXQiLCJyZWdpb24iOiJGUiIsImNvbnRhY3QiOiJodHRwczovL3BsYXkuZXhhbXBsZS9hYm91dCIsInN1Y2Nlc3NvciI6bnVsbH0",
+      "signature": "vCrGc4ulXXbdB2V9gUHrlqUcBh_DI6Pm1Ogg2LIGAxP9XDuEszrsWXDLySjlFI4EMS9m0rTGLYFT_XmE2nTSkw"
+    },
+    "server_id": "c866801fa25611c867497e43c6b75182"
+  },
+  "rules_hash": {
+    "rules": {
+      "mode": "versus",
+      "map": 3,
+      "rounds": 5
+    },
+    "canonical": "{\"map\":3,\"mode\":\"versus\",\"rounds\":5}",
+    "rules_hash": "NCPIEHf7MzQwI_Jz2U5gxKZfjCq_b5PVGshweUe88n8"
+  },
+  "agreement": {
+    "object": {
+      "game": {
+        "id": "example-game",
+        "version": "1.4",
+        "build": "b7c1e0"
+      },
+      "input": {
+        "mode": "rollback",
+        "tick_hz": 60,
+        "input_bytes": 2,
+        "neutral": "AAA",
+        "delay": 2,
+        "max_prediction": 8,
+        "state_every": 60
+      },
+      "match": "BwcHBwcHBwcHBwcHBwcHBw",
+      "peers": [
+        {
+          "peer": 0,
+          "device": "d1",
+          "seats": [
+            0,
+            1
+          ]
+        },
+        {
+          "peer": 1,
+          "device": "d2",
+          "seats": [
+            2
+          ]
+        },
+        {
+          "peer": 2,
+          "device": "server",
+          "seats": [
+            3
+          ]
+        }
+      ],
+      "rules_hash": "NCPIEHf7MzQwI_Jz2U5gxKZfjCq_b5PVGshweUe88n8",
+      "seats": [
+        {
+          "seat": 0,
+          "kind": "human",
+          "device": "d1",
+          "player_id": "f2282c439f0c5b118568eb86127461c0",
+          "name": "LILI",
+          "local": 0,
+          "choice": {
+            "character": 2
+          },
+          "ready": true
+        },
+        {
+          "seat": 1,
+          "kind": "human",
+          "device": "d1",
+          "name": "LILI+1",
+          "local": 1,
+          "choice": {
+            "character": 5
+          },
+          "ready": true
+        },
+        {
+          "seat": 2,
+          "kind": "human",
+          "device": "d2",
+          "name": "ROBIN",
+          "local": 0,
+          "choice": {
+            "character": 0
+          },
+          "ready": true
+        },
+        {
+          "seat": 3,
+          "kind": "bot",
+          "device": "server",
+          "bot": "example-bot@3",
+          "name": "BOT",
+          "ready": true
+        }
+      ],
+      "seed": "9876543210123456789",
+      "tfnet": 1
+    },
+    "canonical": "{\"game\":{\"build\":\"b7c1e0\",\"id\":\"example-game\",\"version\":\"1.4\"},\"input\":{\"delay\":2,\"input_bytes\":2,\"max_prediction\":8,\"mode\":\"rollback\",\"neutral\":\"AAA\",\"state_every\":60,\"tick_hz\":60},\"match\":\"BwcHBwcHBwcHBwcHBwcHBw\",\"peers\":[{\"device\":\"d1\",\"peer\":0,\"seats\":[0,1]},{\"device\":\"d2\",\"peer\":1,\"seats\":[2]},{\"device\":\"server\",\"peer\":2,\"seats\":[3]}],\"rules_hash\":\"NCPIEHf7MzQwI_Jz2U5gxKZfjCq_b5PVGshweUe88n8\",\"seats\":[{\"choice\":{\"character\":2},\"device\":\"d1\",\"kind\":\"human\",\"local\":0,\"name\":\"LILI\",\"player_id\":\"f2282c439f0c5b118568eb86127461c0\",\"ready\":true,\"seat\":0},{\"choice\":{\"character\":5},\"device\":\"d1\",\"kind\":\"human\",\"local\":1,\"name\":\"LILI+1\",\"ready\":true,\"seat\":1},{\"choice\":{\"character\":0},\"device\":\"d2\",\"kind\":\"human\",\"local\":0,\"name\":\"ROBIN\",\"ready\":true,\"seat\":2},{\"bot\":\"example-bot@3\",\"device\":\"server\",\"kind\":\"bot\",\"name\":\"BOT\",\"ready\":true,\"seat\":3}],\"seed\":\"9876543210123456789\",\"tfnet\":1}",
+    "agreement": "VlsfTELJ7LnE18ykzz6nKTfDZN5OYzL-T8r1IPI8TSM",
+    "with_peers_swapped": {
+      "peers": [
+        {
+          "peer": 1,
+          "device": "d1",
+          "seats": [
+            0,
+            1
+          ]
+        },
+        {
+          "peer": 0,
+          "device": "d2",
+          "seats": [
+            2
+          ]
+        },
+        {
+          "peer": 2,
+          "device": "server",
+          "seats": [
+            3
+          ]
+        }
+      ],
+      "agreement": "cBBvLop0qZgaTNI0NCIaaY9hJtw4jtle0JlORXemzMo"
+    }
+  },
+  "datagram_input": {
+    "match": "BwcHBwcHBwcHBwcHBwcHBw",
+    "match_tag": "53479c57",
+    "from": 0,
+    "first_tick": 120,
+    "count": 2,
+    "seats": 2,
+    "input_bytes": 2,
+    "inputs_hex": [
+      "01000002",
+      "01000003"
+    ],
+    "bytes_hex": "010153479c570000000078020100000201000003"
+  },
+  "relay": {
+    "token_hex": "000102030405060708090a0b0c0d0e0f",
+    "hello_hex": "544e0101000102030405060708090a0b0c0d0e0f",
+    "data_to_1_hex": "544e0102000102030405060708090a0b0c0d0e0f01010153479c570000000078020100000201000003",
+    "forwarded_from_0_hex": "544e010200010153479c570000000078020100000201000003",
+    "bye_hex": "544e0103000102030405060708090a0b0c0d0e0f"
+  },
+  "canonical_refused": [
+    "{\"a\":1,\"a\":2}",
+    "{\"a\":\"\\ud800\"}",
+    "[1e400]",
+    "[9007199254740993]"
+  ]
+}

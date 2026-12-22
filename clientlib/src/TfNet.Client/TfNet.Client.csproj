@@ -1,0 +1,30 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- TF.Net 1 client library: discovery, capabilities and sessions (protocols/protocol.md,
+       protocols/discovery.md). BCL and TfNet.Peer only: no PackageReference. -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <RootNamespace>TfNet</RootNamespace>
+    <AssemblyName>TfNet.Client</AssemblyName>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <IsAotCompatible>true</IsAotCompatible>
+    <IsTrimmable>true</IsTrimmable>
+    <Deterministic>true</Deterministic>
+    <Version>1.0.0-draft.2</Version>
+    <PackageId>TfNet.Client</PackageId>
+    <Authors>TF.Net contributors</Authors>
+    <Description>Client library for TF.Net 1, an open network protocol for online game matches: server discovery, capabilities, sessions, lobbies, queues and match agreement. Input exchange and relay are in TfNet.Peer, which it references. It carries opaque game data and never simulates game state.</Description>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <RepositoryUrl>https://github.com/Lilisdev/TF.Net</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+    <PackageTags>netcode;multiplayer;rollback;lockstep;lobby;relay</PackageTags>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\peerlib\src\TfNet.Peer\TfNet.Peer.csproj" />
+  </ItemGroup>
+
+</Project>
