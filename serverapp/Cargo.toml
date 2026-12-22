@@ -3,7 +3,7 @@ name = "tfnet-server"
 version = "0.1.0"
 edition = "2021"
 license = "MIT"
-description = "Reference server for the TF.Net 1 protocol: relays and compares opaque values, never computes game state"
+description = "Reference server for TF.Net 1, the online protocol for TowerFall: relays and compares opaque values, never computes game state"
 rust-version = "1.85"
 
 [dependencies]

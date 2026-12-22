@@ -5,7 +5,8 @@ read as in RFC 2119 and RFC 8174 when, and only when, they appear in capitals.
 
 ## 1. At a glance
 
-TF.Net lets the copies of one game on several devices play a match together. It is **network
+TF.Net is the online protocol for TowerFall: it lets the copies of the game on several devices play a
+match together. It is **network
 communication only**: it never simulates, predicts or computes game state. Rules, choices, inputs,
 state hashes and results are **opaque bytes or JSON** that the game defines and computes.
 

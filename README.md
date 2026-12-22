@@ -1,8 +1,12 @@
 # TF.Net
 
-An open protocol for online matches between copies of a game: servers, lobbies, matchmaking, a relay,
-and the input exchange between devices (rollback or lockstep). It does not know any game: rules,
-inputs, states and results are opaque data the game defines and computes.
+The open online protocol for **TowerFall** ("TF" in the name): servers, lobbies, matchmaking, a relay,
+and the input exchange between devices (rollback or lockstep), so that TowerFall players on PCs,
+browsers (Hyperfold) and phones can play online together, and bots can take a seat like any player.
+
+The wire format itself carries no TowerFall rule: rules, inputs, states and results are opaque data
+the game defines and computes. Nothing stops another game from using it, but TowerFall is the game it
+is made for and the one its choices are checked against. TF.Net contains no TowerFall code or file.
 
 **Status: draft 2, version 1.** Licence: [MIT](LICENSE).
 

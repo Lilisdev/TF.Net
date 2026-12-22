@@ -16,11 +16,11 @@
     <Version>1.0.0-draft.2</Version>
     <PackageId>TfNet.Peer</PackageId>
     <Authors>TF.Net contributors</Authors>
-    <Description>Peer library for TF.Net 1, an open network protocol for online game matches: the input datagrams devices exchange during a match (rollback or lockstep) and the relay client. It carries opaque game data and never simulates game state.</Description>
+    <Description>Peer library for TF.Net 1, the open online protocol for TowerFall: the input datagrams devices exchange during a match (rollback or lockstep) and the relay client. It carries opaque game data and never simulates game state.</Description>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
     <RepositoryUrl>https://github.com/Lilisdev/TF.Net</RepositoryUrl>
     <RepositoryType>git</RepositoryType>
-    <PackageTags>netcode;multiplayer;rollback;lockstep;relay</PackageTags>
+    <PackageTags>towerfall;netcode;multiplayer;rollback;lockstep;relay</PackageTags>
   </PropertyGroup>
 
 </Project>

@@ -1,6 +1,6 @@
 # protocols
 
-The TF.Net specification and everything needed to check an implementation against it.
+The TF.Net specification (the online protocol for TowerFall) and everything needed to check an implementation against it.
 
 | file | what |
 | --- | --- |
