@@ -1,0 +1,227 @@
+# TF.Net 1 — lobbies and matchmaking over libp2p
+
+Status: **early draft, optional profile, not implemented**. No schema, example or test vector exists
+for it yet; do not build against it before they do. Key words as in [protocol.md](protocol.md).
+
+The main protocol needs a TF.Net server: it lists lobbies, groups players, draws seeds and relays.
+This profile lets devices **meet and play without a TF.Net server**, over [libp2p](https://libp2p.io):
+public lobbies, invitations and unrated matchmaking. It still needs public libp2p nodes to start from
+(§2.1): browsers cannot find each other out of nothing.
+
+```text
+ A (host) ── bootstrap nodes: topic members + relays ── B
+    │  topic tfnet/1/<game>/lobbies: lobby.announce ──►  │
+    │ ◄── stream /tfnet/1/lobby: hello, lobby.join ───── │   through a relay circuit
+    │ ── lobby.state ──────────────────────────────────► │
+    │ ◄─► stream /tfnet/1/peer: commit, reveal, signal ◄─► │   between every two peers
+    │ ◄══ WebRTC data channel "tfnet": protocol.md §9 ══► │   direct
+```
+
+It gives no rating, no neutral referee, and no protection of IP addresses against other players (§7).
+
+## 1. libp2p stack
+
+Every device: Noise, Yamux, Identify, Ping, GossipSub v1.1 or later, and the Circuit Relay v2 client.
+
+| dialer → target | how | status |
+| --- | --- | --- |
+| browser → browser | WebRTC (private-to-private), signalled through a relay | js-libp2p |
+| browser → public desktop or node | secure WebSocket, WebRTC Direct or WebTransport | supported |
+| browser → desktop behind NAT | WebRTC (private-to-private), only if the desktop runs js-libp2p (Node.js) | otherwise unsupported |
+| desktop → desktop | QUIC or TCP, with hole punching where the library has it | supported |
+
+- **Browsers** MUST accept private-to-private WebRTC. Desktops SHOULD where their library has it.
+- A device that others cannot dial MUST hold a reservation on a relay.
+- The game's own data channel (§4.3) is separate from these libp2p connections. Streams of §3 and §4
+  MAY run over a relayed (limited) connection: they stay under 64 KiB per match.
+- **PeerId.** Each device has an Ed25519 key pair; its PeerId names the device here, not the player.
+  Where this document compares or hashes a PeerId, it uses its multihash bytes; JSON uses the usual text form.
+
+## 2. Meeting
+
+### 2.1 Bootstrap nodes
+
+A device takes addresses from its game's built-in list and from TF.Net servers whose capabilities have
+`features.p2p` (§6).
+
+- A bootstrap node MUST subscribe to the topics of the games it serves and forward their messages,
+  MUST offer Circuit Relay v2, and SHOULD stay connected to at least two other nodes of the list. Without
+  this the network splits and devices never see each other.
+- A device MUST keep a direct connection to at least one topic member and SHOULD keep two, on different
+  nodes. If it has none for 10 s, its UI says that no network was found rather than showing an empty list.
+
+### 2.2 Topics
+
+| topic | carries |
+| --- | --- |
+| `tfnet/1/<game>/lobbies` | public lobbies (§3.1) |
+| `tfnet/1/<game>/queue/<queue>` | seeks (§5) |
+
+`<game>` is `game.id`, which here MUST match `[a-z0-9-]{1,32}`; `<queue>` matches `[a-z0-9_-]{1,32}` and is
+defined by the game, with its `players`, `rules` and `input`. GossipSub signing is `StrictSign`.
+
+### 2.3 Topic messages
+
+One UTF-8 JSON object, at most 2 KiB, with `type`, `peer` (the sender's PeerId) and `expires`.
+
+| result | when |
+| --- | --- |
+| **reject** | bad signature, `peer` is not the signed `from`, over 2 KiB, not JSON, a known `type` with bad fields |
+| **ignore** | expired, `expires` more than 60 s ahead, over the rate below, unknown `type` |
+
+GossipSub charges a rejected message to the neighbour that forwarded it, not to its author, so only
+faults that every honest node sees the same way are rejected. Unknown extra members are allowed. Clocks
+may differ by 10 s.
+
+- **Rate:** one message per `peer`, topic and 5 s, plus one `lobby.closed`. A sender groups its changes.
+- **Storage:** at most 500 live entries per topic, and one lobby per PeerId.
+- Bootstrap nodes MUST use GossipSub peer scoring and a message budget per neighbour, loose enough for a
+  school or a carrier NAT behind one address. Identities are free: this bounds spam, it does not stop it.
+- `player` is optional: `{player_id, key, sig}`, `sig` being the P-256 signature (protocol.md §4.2 form)
+  over `"tfnet1/p2p-player\n" ‖ peer ‖ "\n" ‖ expires`, with `player_id` derived from `key`. Clients check it
+  only for entries they show. A name is never proven by it.
+
+### 2.4 Addresses
+
+`addrs` holds at most 3 multiaddrs. In topic messages and invitations they MUST be relay-circuit addresses
+unless the player chose to publish the device's own. Before dialing a received address a client MUST
+check that it ends with the expected PeerId and apply the address rules of discovery.md §4; it tries at
+most 3, for 10 s in total.
+
+## 3. Lobbies
+
+### 3.1 Public lobbies
+
+```json
+{ "type": "lobby.announce", "peer": "12D3KooW…", "expires": "2026-12-22T10:00:30Z",
+  "lobby": "…(22 characters)", "revision": 4, "name": "LILI'S ROOM", "tfnet": 1,
+  "game": { "id": "towerfall", "version": "…", "build": "…" }, "rules_hash": "…", "rules": { "…": "…" },
+  "seats_used": 1, "seats": 4, "addrs": [ "/dns4/relay.example/tcp/443/wss/p2p/…/p2p-circuit/webrtc/p2p/12D3KooW…" ] }
+```
+
+- Sent every 10 s with `expires` 30 s ahead. `rules` is left out when its canonical form exceeds 512 bytes;
+  the client then reads it in the lobby.
+- Clients keep the highest `revision` per `(peer, lobby)` until it expires.
+- `lobby.closed{peer, expires, lobby, revision}` removes the lobby; clients remember it for 70 s, so that a
+  late announcement cannot bring it back.
+
+### 3.2 Private lobbies
+
+Never announced. The host shares an invitation: `{v: 1, peer, addrs, lobby, code, game, expires}` as
+base64url JSON in the fragment of the game page (`https://<page>/#tfnet-p2p=…`), which browsers do not send
+to the web server. Joining needs `lobby` and `code`; a wrong one of either is answered `not_found`. Tries are
+limited per PeerId as in protocol.md §12, 20 per lobby in all; the host may then draw a new code.
+
+### 3.3 The lobby stream
+
+The guest opens a stream `/tfnet/1/lobby` to the host. Messages are JSON, each preceded by its length as an
+unsigned varint, at most 16 KiB.
+
+1. Guest: `hello{tfnet, game, addrs, nonce}`. Host: `welcome{tfnet, challenge}`, or `error` with
+   `version_unsupported` or `game_unsupported`. libp2p has already proven both PeerIds.
+2. Optional: `identify` as in protocol.md §4.2, signing
+   `"tfnet1/p2p-identify\n" ‖ host PeerId ‖ device PeerId ‖ challenge`.
+3. Then the messages of protocol.md §5, the **host answering in the server's place** and applying the same
+   rights. Requests that need a server (`queue.*`, `relay.open`, `turn.request`, `leaderboard.get`,
+   `profile.get`) get `feature_off`; a server bot gets `not_found`. Device bots work as usual.
+
+A guest silent for 30 s (libp2p Ping every 10 s) is removed. When the host leaves, the lobby closes.
+
+## 4. Match
+
+### 4.1 Drawing the seed together
+
+1. The host freezes the lobby and sends `match.prepare` (protocol.md §7) with `seed: null`,
+   `link: {relay: false, direct: true}`, a `peer_id` in each entry of `peers`, and `addrs: {"<peer>": […]}`
+   beside them. Each peer checks that its own entry is right.
+2. Every two peers open a stream `/tfnet/1/peer` (lower `peer` number dials), framed like §3.3.
+3. Each peer draws 32 random bytes `r` and sends every other peer `match.commit{match, c}`, with
+   `c = SHA-256("tfnet1/commit\n" ‖ match ‖ peer_id ‖ r)`. Equal commits are refused.
+4. A peer that holds every commit sends `match.reveal{match, r}` to all, at once, without waiting for other
+   reveals. Every reveal is checked against its commit.
+5. `seed` = the first 8 bytes, big-endian, of SHA-256(`"tfnet1/seed\n"` ‖ every `r` in `peer` order).
+6. `agreement` is computed as in protocol.md §7 with that seed; `peer_id` **is** part of `peers`, `addrs` is
+   not. Each peer sends `match.ready` to the host, whose `match.go` carries every peer's `agreement`. A peer
+   starts only if all equal its own.
+
+Each step has 10 s, counted by each peer from its previous step. On a failure the host sends
+`match.abort{match, reason: "seed"}`. Commits and reveals travel directly, so every peer knows who was
+missing: clients show it, do not restart by themselves, and skip that PeerId (and proven `player_id`) for
+5 minutes.
+
+### 4.2 During and after the match
+
+The host also does the server's part of protocol.md §9.2 and §10: `match.peer_silent`, `match.drop`,
+`match.desync`, `match.result` (which peers MUST send) and `match.end`, always with `rated: false`. The lobby
+then reopens.
+
+- If the direct links are not open 15 s after `match.go`, the match aborts with reason `link`.
+- If the host is silent for 15 s, each remaining peer ends the match locally with reason `link`.
+
+### 4.3 Peer link
+
+Direct WebRTC, as in protocol.md §8.1, signalled on `/tfnet/1/peer` by `signal{match, data}`, where `data` is
+`{"type": "offer"|"answer", "sdp": "…"}` or `{"candidate": …}` (the browser's `RTCIceCandidateInit`, `null`
+at the end). The lower `peer` creates the `tfnet` channel in-band. STUN servers come from the game's own
+configuration, and TURN too if it has any; there is no relay fallback.
+
+## 5. Matchmaking (unrated)
+
+```json
+{ "type": "seek", "peer": "12D3KooW…", "expires": "…", "tfnet": 1, "game": { "…": "…" },
+  "rules_hash": "…", "players": 1, "level": 1080, "nonce": "…(16 bytes)", "addrs": [ "…" ] }
+```
+
+Sent every 10 s while searching. Two seeks **fit** when `tfnet`, `game` and `rules_hash` are equal and the
+sum of `players` does not exceed the queue's size. `level` is a self-declared hint: closer is preferred.
+
+- **Who proposes.** The device with the lower SHA-256(`nonce` ‖ PeerId); `nonce` is new for each search, so the
+  host role changes between honest devices. After 15 s without a proposal the other one MAY propose.
+- **One reservation.** A device holds at most one proposal, sent **or** received. Meanwhile it answers
+  `busy`. If two proposals cross, the lower hash's one stands. A proposal lapses after 5 s; the device then
+  waits a random 0 to 2 s.
+- **Proposal.** On `/tfnet/1/lobby`, after `hello`:
+  `match.propose{queue, lobby, code, rules, input, players}`. The receiver checks `rules` against its
+  `rules_hash` and `input` against the queue, then sends `lobby.join` on the same stream. Joining a queue
+  lobby counts as `ready`.
+- **More than two.** A lobby that is not full keeps seeking, with `players` = its total. Two such lobbies may
+  merge: the accepting host sends its guests `lobby.left{reason: "closed", next: {peer, addrs, lobby, code}}`.
+  A lobby still not full after 30 s releases everyone, who seek again.
+
+## 6. Servers that help
+
+A TF.Net server MAY run a bootstrap node and say so in its capabilities document:
+
+```json
+"features": { "p2p": { "peer_id": "12D3KooW…", "games": ["towerfall"],
+                        "addrs": ["/dns4/play.example/tcp/443/wss/p2p/12D3KooW…"] } }
+```
+
+The node follows §2.1 and caps reservations and relayed bytes per peer. It hosts no lobby and draws no
+seed. Relayed streams are encrypted end to end: it sees who talks to whom, not what they say.
+
+## 7. Security and privacy
+
+- **Addresses.** Bootstrap nodes and relays see a device's IP address, and so do the players it plays with.
+  Clients MUST say so before the first use. Hiding it from players needs TURN for the game channel **and**
+  for libp2p's own WebRTC connections (`iceTransportPolicy: "relay"`).
+- **Seed.** Nobody can choose the seed, but the last to reveal can compute it first and abort if it does
+  not suit them. §4.1 makes this visible and slow; it does not prevent it, since a new PeerId is free.
+- **Host.** It can close, refuse or stall a match, not change its rules or seed unnoticed. With no rating
+  there is little to win; this is why rated play stays on servers.
+- Implementations SHOULD NOT log addresses with PeerIds, nor invitations.
+
+## 8. Versioning
+
+Topics and stream names carry the version. Additions that old devices can ignore keep it.
+
+## 9. What is missing before an implementation
+
+Changes to the main documents: `features.p2p` in protocol.md §3 and its schema, `seed` as an abort reason,
+`peer_id` in `peers`. Then schemas, examples and an agreement vector with `peer_id`, and a trial of two
+browsers behind different NATs.
+
+Libraries, December 2026: js-libp2p has every transport of §1 and GossipSub (`@libp2p/gossipsub`,
+formerly `@chainsafe/libp2p-gossipsub`). In rust-libp2p, browser-to-browser WebRTC is still an open pull
+request. dotnet-libp2p has TCP, QUIC, WebSocket and GossipSub; its WebRTC Direct and Circuit Relay are
+unfinished, so a .NET desktop game cannot use this profile alone yet.

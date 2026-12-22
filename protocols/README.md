@@ -6,6 +6,7 @@ The TF.Net specification (the online protocol for TowerFall) and everything need
 | --- | --- |
 | [protocol.md](protocol.md) | the protocol: capabilities, session, lobbies, queues, match start, peer link, input exchange, end of match |
 | [discovery.md](discovery.md) | finding servers: self-signed server cards, untrusted indexes on IPFS or HTTPS |
+| [p2p.md](p2p.md) | optional profile, draft: lobbies, invitations and unrated matchmaking over libp2p, without a TF.Net server |
 | `schema/` | JSON Schema (2020-12) of every message and discovery document |
 | `examples/` | one valid example per message |
 | `vectors/vectors.json` | recomputable test vectors: signatures, hashes, agreement, datagram and relay bytes, JSON that must be refused |

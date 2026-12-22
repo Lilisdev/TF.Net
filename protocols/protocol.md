@@ -35,7 +35,9 @@ state hashes and results are **opaque bytes or JSON** that the game defines and 
 6. **Input exchange** (§9): rollback or lockstep over a small binary datagram format.
 7. **End** (§10): results, rating, reports.
 
-Discovery of servers (signed server cards, IPFS indexes) is in [discovery.md](discovery.md).
+Discovery of servers (signed server cards, IPFS indexes) is in [discovery.md](discovery.md). Meeting
+without any TF.Net server (lobbies and unrated matchmaking over libp2p) is the optional profile in
+[p2p.md](p2p.md).
 
 ## 2. Conventions
 

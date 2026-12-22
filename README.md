@@ -14,7 +14,7 @@ is made for and the one its choices are checked against. TF.Net contains no Towe
 
 | folder | what |
 | --- | --- |
-| [`protocols/`](protocols/) | the specification ([protocol.md](protocols/protocol.md), [discovery.md](protocols/discovery.md)), JSON schemas, examples, test vectors and their checker |
+| [`protocols/`](protocols/) | the specification ([protocol.md](protocols/protocol.md), [discovery.md](protocols/discovery.md), [p2p.md](protocols/p2p.md)), JSON schemas, examples, test vectors and their checker |
 | [`peerlib/`](peerlib/) | C# library `TfNet.Peer`: what devices send each other during a match (input datagrams, relay client) |
 | [`clientlib/`](clientlib/) | C# library `TfNet.Client`: talking to a server (discovery, session, lobbies, queues, match agreement); uses `peerlib` |
 | [`serverapp/`](serverapp/) | the Rust reference server; every feature can be turned off |
