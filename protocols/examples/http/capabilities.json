@@ -40,8 +40,20 @@
       "example-bot@3"
     ],
     "reports": true,
+    "replays": [
+      "tfrep"
+    ],
     "leaderboard": true,
-    "rating": "glicko2"
+    "rating": "glicko2",
+    "p2p": {
+      "peer_id": "12D3KooWEyoppNCUx8Yx66oV9fJnriXwCcXwDDUA2kj6vnc6iDEp",
+      "games": [
+        "example-game"
+      ],
+      "addrs": [
+        "/dns4/play.example/tcp/443/wss/p2p/12D3KooWEyoppNCUx8Yx66oV9fJnriXwCcXwDDUA2kj6vnc6iDEp"
+      ]
+    }
   },
   "limits": {
     "frame_bytes": 65536,
@@ -49,6 +61,7 @@
     "local_players": 4,
     "seats": 8,
     "report_bytes": 1048576,
-    "report_days": 30
+    "report_days": 30,
+    "replay_bytes": 4194304
   }
 }

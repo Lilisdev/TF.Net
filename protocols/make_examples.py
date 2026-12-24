@@ -106,13 +106,14 @@ write('examples/server/lobby.left.json', {"type": "lobby.left", "lobby": uid(1),
 write('examples/server/identified.json', {"type": "identified", "re": 2, "player_id": player_id})
 write('examples/server/error.json', {"type": "error", "re": 5, "code": "lobby_full", "message": "no free seat"})
 write('examples/server/lobby.state.json', {"type": "lobby.state", "re": 3, "lobby": uid(1), "revision": 14, "you": "d1", "host": "d1", "visibility": "private", "code": "K7QX2P", "input": inp, "rules": rules, "rules_hash": rules_hash, "seats": seats, "spectators": 1})
-write('examples/server/lobby.list.result.json', {"type": "lobby.list.result", "re": 4, "lobbies": [{"lobby": uid(2), "name": "ROBIN", "rules": rules, "seats_used": 2, "seats": 4, "spectators": 0}]})
+write('examples/server/lobby.list.result.json', {"type": "lobby.list.result", "re": 4, "lobbies": [{"lobby": uid(2), "name": "ROBIN", "rules": rules, "seats_used": 2, "seats": 4, "spectators": 0, "input": {"mode": "rollback", "tick_hz": 60}}]})
 write('examples/server/queue.status.json', {"type": "queue.status", "queue": "ranked", "waiting_s": 12, "estimate_s": 30})
 write('examples/server/match.prepare.json', {"type": "match.prepare", "match": match, "seed": seed, "game": game, "rules": rules, "rules_hash": rules_hash, "seats": seats, "peers": peers, "input": inp, "link": {"relay": True, "direct": True}, "self": 0})
 write('examples/server/match.go.json', {"type": "match.go", "match": match, "report_token": b64(bytes([9] * 24))})
 write('examples/server/match.abort.json', {"type": "match.abort", "match": match, "reason": "agreement"})
 write('examples/server/match.drop.json', {"type": "match.drop", "match": match, "peer": 1, "from_tick": 1201, "first_tick": 1073, "inputs": b64(bytes([0, 1]) * 128)})
-write('examples/server/match.end.json', {"type": "match.end", "match": match, "outcome": {"winner": 0}, "places": places, "rated": False})
+write('examples/server/match.end.json', {"type": "match.end", "match": match, "outcome": {"winner": 0}, "places": places, "rated": False,
+    "replay": {"token": b64(bytes([7] * 24)), "formats": ["tfrep"], "max_bytes": 4194304, "expires_s": 600, "purpose": "checking a disputed result"}})
 write('examples/server/signal.json', {"type": "signal", "match": match, "from": 0, "data": {"sdp": "v=0…", "kind": "offer"}})
 write('examples/server/relay.ticket.json', {"type": "relay.ticket", "re": 13, "match": match, "udp": "relay.example:7000", "token": b64(bytes(range(16))), "expires_s": 3600})
 turn_user = '1797811800:' + uid(5)
@@ -123,8 +124,9 @@ write('examples/server/profile.json', {"type": "profile", "re": 16, "player_id":
 # HTTP documents (capabilities, card, index).
 write('examples/http/capabilities.json', {"tfnet": [1], "server_id": server_id.hex(), "name": "EXAMPLE", "ws": ws,
     "games": [{"id": "example-game", "versions": ["1.4"]}],
-    "features": {"lobbies": True, "queues": [{"name": "ranked", "game": "example-game", "players": 2, "rated": True, "input": inp}], "relay": True, "turn": False, "direct": True, "spectators": 4, "server_bots": ["example-bot@3"], "reports": True, "leaderboard": True, "rating": "glicko2"},
-    "limits": {"frame_bytes": 65536, "messages_per_second": 20, "local_players": 4, "seats": 8, "report_bytes": 1048576, "report_days": 30}})
+    "features": {"lobbies": True, "queues": [{"name": "ranked", "game": "example-game", "players": 2, "rated": True, "input": inp}], "relay": True, "turn": False, "direct": True, "spectators": 4, "server_bots": ["example-bot@3"], "reports": True, "replays": ["tfrep"], "leaderboard": True, "rating": "glicko2",
+        "p2p": {"peer_id": "12D3KooWEyoppNCUx8Yx66oV9fJnriXwCcXwDDUA2kj6vnc6iDEp", "games": ["example-game"], "addrs": ["/dns4/play.example/tcp/443/wss/p2p/12D3KooWEyoppNCUx8Yx66oV9fJnriXwCcXwDDUA2kj6vnc6iDEp"]}},
+    "limits": {"frame_bytes": 65536, "messages_per_second": 20, "local_players": 4, "seats": 8, "report_bytes": 1048576, "report_days": 30, "replay_bytes": 4194304}})
 card = {"tfnet": "card/1", "key": b64(server_pub), "sequence": 1797811200, "issued": "2026-12-21T00:00:00Z", "expires": "2027-01-20T00:00:00Z",
         "name": "EXAMPLE", "capabilities": "https://play.example/.well-known/tfnet", "region": "FR", "contact": "https://play.example/about", "successor": None}
 card_bytes = json.dumps(card, separators=(',', ':')).encode()

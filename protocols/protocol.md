@@ -35,9 +35,11 @@ state hashes and results are **opaque bytes or JSON** that the game defines and 
 6. **Input exchange** (§9): rollback or lockstep over a small binary datagram format.
 7. **End** (§10): results, rating, reports.
 
-Discovery of servers (signed server cards, IPFS indexes) is in [discovery.md](discovery.md). Meeting
-without any TF.Net server (lobbies and unrated matchmaking over libp2p) is the optional profile in
-[p2p.md](p2p.md).
+**Two ways to meet.** By default a game proposes [p2p.md](p2p.md): lobbies and unrated matchmaking over
+libp2p, without a TF.Net server (draft, not implemented yet). A server, as described here, is the other
+way, and the only one that offers rated play, server bots, a relay that hides addresses, and reports. A
+client SHOULD offer both, and MUST show which one a lobby or a search uses. Servers are found through
+[discovery.md](discovery.md) (signed cards, IPFS indexes).
 
 ## 2. Conventions
 
@@ -75,11 +77,11 @@ without any TF.Net server (lobbies and unrated matchmaking over libp2p) is the o
   "ws": "wss://play.example/tfnet/1",
   "games": [{ "id": "example-game", "versions": ["1.4"] }],
   "features": { "lobbies": true, "relay": true, "turn": false, "direct": true, "spectators": 4,
-                "server_bots": ["example-bot@3"], "reports": true, "leaderboard": true, "rating": "glicko2",
+                "server_bots": ["example-bot@3"], "reports": true, "replays": ["tfrep"], "leaderboard": true, "rating": "glicko2",
                 "queues": [{ "name": "ranked", "game": "example-game", "players": 2, "rated": true,
                              "input": { "…": "as in §7" } }] },
   "limits": { "frame_bytes": 65536, "messages_per_second": 20, "local_players": 4, "seats": 8,
-              "report_bytes": 1048576, "report_days": 30 }
+              "report_bytes": 1048576, "report_days": 30, "replay_bytes": 4194304 }
 }
 ```
 
@@ -87,6 +89,8 @@ without any TF.Net server (lobbies and unrated matchmaking over libp2p) is the o
   missing feature as off and a missing limit as the minimum in §12.
 - A server MUST refuse the messages of a feature that is off with `error{code:"feature_off"}`.
 - At least one of `direct` and `relay` MUST be on, or no match can start.
+- `replays` lists the replay formats the server may ask for after a match (§10.1).
+- `p2p`, when present, describes the libp2p bootstrap node this server runs (p2p.md §6).
 - `server_id` is the ID of the server's signing key (discovery.md §1). A client that found the server
   through a card MUST check that the two match, then check `welcome.proof` (§4.1).
 
@@ -210,7 +214,7 @@ device's local players share its link and its datagrams (§9 sends one input per
 | client → server | answer | effect |
 | --- | --- | --- |
 | `lobby.create{visibility, rules, input, seats, players}` | `lobby.state` | creates it; the sender is host |
-| `lobby.list{game?, filter?}` | `lobby.list.result{lobbies}` | public lobbies only; summary = `lobby, name, rules, seats_used, seats, spectators` |
+| `lobby.list{game?, filter?}` | `lobby.list.result{lobbies}` | public lobbies only; summary = `lobby, name, rules, input, seats_used, seats, spectators`, `input` holding `mode` and `tick_hz` only |
 | `lobby.join{lobby, code?, players}` | `lobby.state` | `wrong_code` without the right code for a private lobby |
 | `lobby.spectate{lobby, code?}` | `lobby.state` | watches (§9.3) |
 | `lobby.leave{}` | `ok` | frees the device's seats |
@@ -441,6 +445,26 @@ Each device peer sends
   `204` stored, `401` bad or used token, `413` too large (the token stays usable). A report holds what
   the game chooses (logs, replay); see §13.
 
+### 10.1 Replays the server asks for
+
+Status: specified, not yet in the reference server nor in the C# library (nor is `input` in `lobby.list.result`).
+
+A server with a non-empty `replays` MAY ask some or all device peers for the replay of the match that just
+ended, by adding to their `match.end`:
+
+```json
+"replay": { "token": "…(24 bytes)", "formats": ["tfrep"], "max_bytes": 4194304, "expires_s": 600,
+            "purpose": "checking a disputed result" }
+```
+
+- The client answers with `POST https://<host>/tfnet/1/replay?format=<one of formats>`, with the headers and
+  status codes of a report; `415` means a format that was not asked for. The body is the replay file as the
+  game wrote it: TF.Net does not look inside.
+- **The player decides.** A client MUST NOT send a replay unless the player agreed, once for this server or
+  for each match, after being shown `purpose` (1 to 100 characters, plain text). Refusing sends nothing.
+- A server MUST NOT make play, rating or matchmaking depend on the answer, and MUST NOT read a missing replay
+  as a sign of cheating. It treats replays as reports (§13), and a file from one peer as that peer's claim.
+
 ## 11. Leaderboard and profiles
 
 `leaderboard.get{queue, offset, count ≤ 100}` → `leaderboard{re, queue, rows:[{rank, player_id, name,
@@ -478,7 +502,7 @@ a carrier NAT or a VPN is not locked out, and cap totals (sessions, lobbies, rel
   the rules, the agreement, state hashes. Inputs are not encrypted (§8.2).
 - **Results.** See §10: agreement prevents forgery, not disputes.
 - **Stored data.** A server stores `player_id`, display name, ratings, match results, abuse counters and
-  reports. Reports may hold personal data: a server keeps them private to its operators, deletes them
+  reports. Reports and replays may hold personal data: a server keeps them private to its operators, deletes them
   after `limits.report_days`, and SHOULD publish a privacy page (linked from its card's `contact`) that
   says how to have data deleted. A client SHOULD tell the player what a report contains and leave out
   addresses and secrets.

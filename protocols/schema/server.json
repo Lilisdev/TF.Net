@@ -308,6 +308,26 @@
         },
         "spectators": {
          "type": "integer"
+        },
+        "input": {
+         "type": "object",
+         "required": [
+          "mode",
+          "tick_hz"
+         ],
+         "properties": {
+          "mode": {
+           "enum": [
+            "rollback",
+            "lockstep"
+           ]
+          },
+          "tick_hz": {
+           "type": "integer",
+           "minimum": 1
+          }
+         },
+         "description": "the lobby's network rules, for the list"
         }
        },
        "additionalProperties": false
@@ -493,7 +513,8 @@
        "reject",
        "timeout",
        "link",
-       "left"
+       "left",
+       "seed"
       ]
      },
      "re": {
@@ -538,6 +559,42 @@
      },
      "places": {
       "$ref": "common.json#/$defs/places"
+     },
+     "replay": {
+      "type": "object",
+      "required": [
+       "token",
+       "formats",
+       "max_bytes",
+       "expires_s",
+       "purpose"
+      ],
+      "properties": {
+       "token": {
+        "$ref": "common.json#/$defs/b24"
+       },
+       "formats": {
+        "type": "array",
+        "minItems": 1,
+        "items": {
+         "type": "string",
+         "pattern": "^[a-z0-9-]{1,16}$"
+        }
+       },
+       "max_bytes": {
+        "type": "integer",
+        "minimum": 1
+       },
+       "expires_s": {
+        "type": "integer",
+        "minimum": 1
+       },
+       "purpose": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 100
+       }
+      }
      }
     },
     "if": {

@@ -1,6 +1,6 @@
 # TF.Net 1 — lobbies and matchmaking over libp2p
 
-Status: **early draft, optional profile, not implemented**. No schema, example or test vector exists
+Status: **early draft, the default way to meet, not implemented**. No schema, example or test vector exists
 for it yet; do not build against it before they do. Key words as in [protocol.md](protocol.md).
 
 The main protocol needs a TF.Net server: it lists lobbies, groups players, draws seeds and relays.
@@ -96,11 +96,14 @@ most 3, for 10 s in total.
 { "type": "lobby.announce", "peer": "12D3KooW…", "expires": "2026-12-22T10:00:30Z",
   "lobby": "…(22 characters)", "revision": 4, "name": "LILI'S ROOM", "tfnet": 1,
   "game": { "id": "towerfall", "version": "…", "build": "…" }, "rules_hash": "…", "rules": { "…": "…" },
+  "input": { "mode": "rollback", "tick_hz": 240 },
   "seats_used": 1, "seats": 4, "addrs": [ "/dns4/relay.example/tcp/443/wss/p2p/…/p2p-circuit/webrtc/p2p/12D3KooW…" ] }
 ```
 
 - Sent every 10 s with `expires` 30 s ahead. `rules` is left out when its canonical form exceeds 512 bytes;
   the client then reads it in the lobby.
+- `input` holds `mode` and `tick_hz` of the lobby's network rules (protocol.md §9), so that a list can show them.
+- A client MUST show for each entry that it was found over libp2p, its rules and its `input`.
 - Clients keep the highest `revision` per `(peer, lobby)` until it expires.
 - `lobby.closed{peer, expires, lobby, revision}` removes the lobby; clients remember it for 70 s, so that a
   late announcement cannot bring it back.
@@ -217,9 +220,9 @@ Topics and stream names carry the version. Additions that old devices can ignore
 
 ## 9. What is missing before an implementation
 
-Changes to the main documents: `features.p2p` in protocol.md §3 and its schema, `seed` as an abort reason,
-`peer_id` in `peers`. Then schemas, examples and an agreement vector with `peer_id`, and a trial of two
-browsers behind different NATs.
+Schemas and examples of the topic and stream messages, an agreement vector with `peer_id`, and a trial of two
+browsers behind different NATs. The main schemas already hold `features.p2p`, `peer_id` in `peers` and
+the abort reason `seed`.
 
 Libraries, December 2026: js-libp2p has every transport of §1 and GossipSub (`@libp2p/gossipsub`,
 formerly `@chainsafe/libp2p-gossipsub`). In rust-libp2p, browser-to-browser WebRTC is still an open pull

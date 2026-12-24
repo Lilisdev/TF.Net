@@ -291,6 +291,11 @@
      "items": {
       "$ref": "common.json#/$defs/seat_no"
      }
+    },
+    "peer_id": {
+     "type": "string",
+     "pattern": "^[A-Za-z0-9]{40,64}$",
+     "description": "libp2p PeerId (p2p.md §4.1); absent with a server"
     }
    }
   },

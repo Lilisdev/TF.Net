@@ -12,7 +12,11 @@
       },
       "seats_used": 2,
       "seats": 4,
-      "spectators": 0
+      "spectators": 0,
+      "input": {
+        "mode": "rollback",
+        "tick_hz": 60
+      }
     }
   ]
 }

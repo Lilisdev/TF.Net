@@ -124,6 +124,44 @@
     },
     "direct": {
      "type": "boolean"
+    },
+    "replays": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "pattern": "^[a-z0-9-]{1,16}$"
+     },
+     "description": "replay formats the server may ask for (protocol.md §10.1); empty = none"
+    },
+    "p2p": {
+     "type": "object",
+     "required": [
+      "peer_id",
+      "games",
+      "addrs"
+     ],
+     "properties": {
+      "peer_id": {
+       "type": "string",
+       "pattern": "^[A-Za-z0-9]{40,64}$"
+      },
+      "games": {
+       "type": "array",
+       "items": {
+        "type": "string",
+        "pattern": "^[a-z0-9-]{1,32}$"
+       }
+      },
+      "addrs": {
+       "type": "array",
+       "minItems": 1,
+       "maxItems": 8,
+       "items": {
+        "type": "string",
+        "pattern": "^/"
+       }
+      }
+     }
     }
    }
   },
@@ -153,6 +191,10 @@
      "minimum": 0
     },
     "report_days": {
+     "type": "integer",
+     "minimum": 0
+    },
+    "replay_bytes": {
      "type": "integer",
      "minimum": 0
     }

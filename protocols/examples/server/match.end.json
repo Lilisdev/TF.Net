@@ -22,5 +22,14 @@
       "place": 3
     }
   ],
-  "rated": false
+  "rated": false,
+  "replay": {
+    "token": "BwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcH",
+    "formats": [
+      "tfrep"
+    ],
+    "max_bytes": 4194304,
+    "expires_s": 600,
+    "purpose": "checking a disputed result"
+  }
 }
