@@ -12,9 +12,14 @@ namespace TfNet.Adapters.Https;
 /// <see cref="IDocumentFetcher"/> over HTTPS with the discovery.md §4 rules: https only, no redirect
 /// followed, no cookie or credential, at most 64 KiB, a time limit per document, no decompression, and
 /// no connection to loopback, private or link-local addresses (checked after DNS, per connection).
+/// In a browser there are no sockets: the page's fetch is used. It hides the address, so the last rule is left to the
+/// browser, and a redirect is reported as <see cref="DiscoveryProblem.Unreachable"/>.
 /// </summary>
 internal sealed class HttpsDocumentFetcher : IDocumentFetcher, IDisposable
 {
+    /// <summary>Options .NET hands to the page's fetch: a redirect is an error, no cookie is sent.</summary>
+    static readonly HttpRequestOptionsKey<IDictionary<string, object>> BrowserFetch = new("WebAssemblyFetchOptions");
+
     readonly HttpClient http;
     readonly TimeSpan timeout;
     readonly TimeProvider time;
@@ -23,6 +28,12 @@ internal sealed class HttpsDocumentFetcher : IDocumentFetcher, IDisposable
     {
         timeout = options.DocumentTimeout;
         time = options.TimeProvider;
+        http = new HttpClient(OperatingSystem.IsBrowser() ? new HttpClientHandler() : Sockets(options), disposeHandler: true) { Timeout = Timeout.InfiniteTimeSpan };
+        http.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));
+    }
+
+    static SocketsHttpHandler Sockets(TfNetClientOptions options)
+    {
         var handler = new SocketsHttpHandler
         {
             AllowAutoRedirect = false,
@@ -37,8 +48,7 @@ internal sealed class HttpsDocumentFetcher : IDocumentFetcher, IDisposable
             ConnectCallback = SafeConnect.Callback(options.AllowPrivateAddresses),
         };
         if (options.RemoteCertificateValidation is { } validate) handler.SslOptions.RemoteCertificateValidationCallback = validate;
-        http = new HttpClient(handler, disposeHandler: true) { Timeout = Timeout.InfiniteTimeSpan };
-        http.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));
+        return handler;
     }
 
     public async Task<FetchResult> FetchAsync(Uri url, CancellationToken cancellationToken)
@@ -49,6 +59,7 @@ internal sealed class HttpsDocumentFetcher : IDocumentFetcher, IDisposable
         try
         {
             using var request = new HttpRequestMessage(HttpMethod.Get, url) { Version = HttpVersion.Version11, VersionPolicy = HttpVersionPolicy.RequestVersionOrHigher };
+            if (OperatingSystem.IsBrowser()) request.Options.Set(BrowserFetch, new Dictionary<string, object> { ["redirect"] = "error", ["credentials"] = "omit" });
             using var response = await http.SendAsync(request, HttpCompletionOption.ResponseHeadersRead, limit.Token).ConfigureAwait(false);
             var status = (int)response.StatusCode;
             if (status is >= 300 and < 400) return FetchResult.Fail(DiscoveryProblem.Redirected);
