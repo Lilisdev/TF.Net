@@ -120,6 +120,9 @@ base64url JSON in the fragment of the game page (`https://<page>/#tfnet-p2p=…`
 to the web server. Joining needs `lobby` and `code`; a wrong one of either is answered `not_found`. Tries are
 limited per PeerId as in protocol.md §12, 20 per lobby in all; the host may then draw a new code.
 
+A code alone does not lead to the host: nothing maps codes to devices, and a topic that did would let anyone try them
+all. A client that lets its player type a code says that the invitation is needed.
+
 ### 3.3 The lobby stream
 
 The guest opens a stream `/tfnet/1/lobby` to the host. Messages are JSON, each preceded by its length as an
@@ -134,6 +137,15 @@ unsigned varint, at most 16 KiB.
 3. Then the messages of protocol.md §5, the **host answering in the server's place** and applying the same
    rights. Requests that need a server (`queue.*`, `relay.open`, `turn.request`, `leaderboard.get`,
    `profile.get`) get `feature_off`; a server bot gets `not_found`. Device bots work as usual.
+
+In an ordinary lobby (not a queue's, §5):
+
+- a public lobby has no `code`, and `lobby.join` needs none; a lobby that takes nobody answers `lobby_full`;
+- a player who joins is not ready, unless `lobby.join` says `ready: true`;
+- the host starts the first match when its player asks for it and every seat is ready: there is no `match.start` on the
+  wire, `match.prepare` is the first that a guest hears of it;
+- when `rules` change, a guest checks the new `rules_hash` and that `input` is one it can play before it is ready again;
+- a device that was kicked is answered `not_allowed`.
 
 A guest whose stream is closed and not opened again within 30 s is removed, except during a match while its peer link
 works. A stream whose device no longer answers (libp2p Ping every 10 s) counts as closed. When the host leaves, the
