@@ -1,0 +1,27 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- The FortRise mod that shares the TF.Net libraries. Game and FortRise are references only, never shipped:
+         dotnet build fortrisemod -c Release -p:TowerFallRefs=DIR
+       TowerFallRefs: a folder with TowerFall.Patch.dll (FortRise patched in), FNA.dll and
+       Microsoft.Extensions.Logging.Abstractions.dll. Not in TfNet.slnx: CI has no game.
+       The libraries go to lib/, not beside the mod: FortRise would load those for this mod alone. -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <AssemblyName>TF.Net</AssemblyName>
+    <RootNamespace>TfNet.FortRiseMod</RootNamespace>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <TowerFallRefs Condition="'$(TowerFallRefs)' == ''">$(MSBuildThisFileDirectory)../.refs/towerfall</TowerFallRefs>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="TfNetMod.cs" />
+    <Reference Include="TowerFall"><HintPath>$(TowerFallRefs)/TowerFall.Patch.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="FNA"><HintPath>$(TowerFallRefs)/FNA.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Microsoft.Extensions.Logging.Abstractions"><HintPath>$(TowerFallRefs)/Microsoft.Extensions.Logging.Abstractions.dll</HintPath><Private>false</Private></Reference>
+    <ProjectReference Include="../clientlib/src/TfNet.Client/TfNet.Client.csproj" Private="false" />
+    <ProjectReference Include="../peerlib/src/TfNet.Peer/TfNet.Peer.csproj" Private="false" />
+    <None Include="meta.json" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+  <Target Name="Libraries" AfterTargets="Build">
+    <Copy SourceFiles="../clientlib/src/TfNet.Client/bin/$(Configuration)/net10.0/TfNet.Client.dll;../peerlib/src/TfNet.Peer/bin/$(Configuration)/net10.0/TfNet.Peer.dll" DestinationFolder="$(OutDir)lib" />
+  </Target>
+</Project>

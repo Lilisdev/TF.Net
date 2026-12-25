@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Test only: a mod that depends on TF.Net and ships no copy of the library. -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <AssemblyName>Consumer</AssemblyName>
+    <RootNamespace>TfNet.FortRiseMod</RootNamespace>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <TowerFallRefs Condition="'$(TowerFallRefs)' == ''">$(MSBuildThisFileDirectory)../../../.refs/towerfall</TowerFallRefs>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="ConsumerMod.cs" />
+    <Reference Include="TowerFall"><HintPath>$(TowerFallRefs)/TowerFall.Patch.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="FNA"><HintPath>$(TowerFallRefs)/FNA.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Microsoft.Extensions.Logging.Abstractions"><HintPath>$(TowerFallRefs)/Microsoft.Extensions.Logging.Abstractions.dll</HintPath><Private>false</Private></Reference>
+    <ProjectReference Include="../../../clientlib/src/TfNet.Client/TfNet.Client.csproj" Private="false" />
+    <ProjectReference Include="../../../peerlib/src/TfNet.Peer/TfNet.Peer.csproj" Private="false" />
+    <None Include="meta.json" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

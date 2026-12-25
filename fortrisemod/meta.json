@@ -1,0 +1,11 @@
+{
+  "name": "TF.Net",
+  "displayName": "TF.Net",
+  "version": "1.0.0",
+  "author": "TF.Net contributors",
+  "description": "The TF.Net C# library, shared with the mods that depend on it. Does nothing by itself.",
+  "dll": "TF.Net.dll",
+  "dependencies": [
+    { "name": "FortRise", "version": "5.5.0-beta.4" }
+  ]
+}
