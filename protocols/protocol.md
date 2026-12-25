@@ -36,7 +36,7 @@ state hashes and results are **opaque bytes or JSON** that the game defines and 
 7. **End** (§10): results, rating, reports.
 
 **Two ways to meet.** By default a game proposes [p2p.md](p2p.md): lobbies and unrated matchmaking over
-libp2p, without a TF.Net server (draft, not implemented yet). A server, as described here, is the other
+libp2p, without a TF.Net server (draft, not implemented here yet). A server, as described here, is the other
 way, and the only one that offers rated play, server bots, a relay that hides addresses, and reports. A
 client SHOULD offer both, and MUST show which one a lobby or a search uses. Servers are found through
 [discovery.md](discovery.md) (signed cards, IPFS indexes).
@@ -387,6 +387,7 @@ SHA-256 of the UTF-8 `match` string, and `from (1)` = sender peer.
 | `4` PING | `nonce (4)`, `sent_ms (4)` | answered by a PONG with the same body |
 | `5` PONG | `nonce (4)`, `sent_ms (4)` | counts only if it echoes an outstanding PING |
 | `6` QUIT | `reason (1)` | `1` leaving, `2` desync, `3` error; the sender stops sending |
+| `7` GAME | | only over libp2p, for a game with its own input exchange (p2p.md §4.3) |
 
 - The input object is valid only if one INPUT for one tick fits: 7 + 5 + `seats × input_bytes` + 21
   (relay header) ≤ 1200 bytes for every peer. A sender puts as many ticks in one INPUT as fit.
