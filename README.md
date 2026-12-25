@@ -18,6 +18,7 @@ is made for and the one its choices are checked against. TF.Net contains no Towe
 | [`peerlib/`](peerlib/) | C# library `TfNet.Peer`: what devices send each other during a match (input datagrams, relay client) |
 | [`clientlib/`](clientlib/) | C# library `TfNet.Client`: talking to a server (discovery, session, lobbies, queues, match agreement); uses `peerlib` |
 | [`serverapp/`](serverapp/) | the Rust reference server; every feature can be turned off |
+| [`fortrisemod/`](fortrisemod/) | TF.Net as a FortRise mod: other mods declare it as a dependency and share the two C# libraries |
 
 Start with [protocols/protocol.md §1](protocols/protocol.md): one page with the whole flow.
 
@@ -44,6 +45,16 @@ The server speaks plain HTTP and WebSocket and keeps its signing key in its data
 under `~/.local/share/tfnet-server`). In production put it behind a TLS proxy and give its public
 address with `--public-ws wss://host/tfnet/1`; clients only connect over `wss://`. `--help` lists
 every option.
+
+## As a FortRise mod
+
+Install [`fortrisemod/`](fortrisemod/) as `Mods/TF.Net/`, then declare it in your own mod's `meta.json`:
+
+```json
+"dependencies": [ { "name": "FortRise", "version": "5.5.0-beta.4" }, { "name": "TF.Net", "version": "1.0.0" } ]
+```
+
+FortRise then loads TF.Net first, and refuses your mod when it is missing. Do not ship the libraries yourself.
 
 ## Using the C# libraries
 
