@@ -214,9 +214,9 @@ constraints and describe the game's exchange. A device that does not know the ex
 **The lobby stream.** The guest opens a new `/tfnet/1/lobby` stream and sends `hello` with `resume: <lobby>`, whichever
 side opened the first one. The host answers `welcome` if this very PeerId has a seat there, else `not_found`. The PeerId
 is the proof: no secret is needed. The new stream replaces the old one. The host then sends the current `lobby.state`
-and, for a match under way, `match.prepare` and, once sent, `match.go`; if a match has just ended, its `match.end`. The
-guest sends again what may be lost: its `seat.update` if the state does not show it, its `match.ready`, its
-`match.result`.
+and, for a match under way, `match.prepare` and, once sent, `match.go`; if a match has just ended or was
+refused, its `match.end` or `match.abort`. The guest sends again what may be lost: its `seat.update` if the state does
+not show it, its `match.ready` or `match.reject`, its `match.result`.
 
 **The peer stream.** The lower `peer` opens a new one while the match lasts. During §4.1 each side then sends again its
 commit and, if already sent, its reveal.
