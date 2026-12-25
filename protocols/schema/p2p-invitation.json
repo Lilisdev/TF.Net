@@ -1,0 +1,38 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://tfnet.invalid/1/p2p-invitation.json",
+ "title": "TF.Net 1 over libp2p: invitation (p2p.md §3.2)",
+ "type": "object",
+ "required": [
+  "v",
+  "peer",
+  "addrs",
+  "lobby",
+  "code",
+  "game",
+  "expires"
+ ],
+ "properties": {
+  "v": {
+   "const": 1
+  },
+  "peer": {
+   "$ref": "p2p-common.json#/$defs/peer_id"
+  },
+  "addrs": {
+   "$ref": "p2p-common.json#/$defs/addrs"
+  },
+  "lobby": {
+   "$ref": "common.json#/$defs/uid"
+  },
+  "code": {
+   "$ref": "p2p-common.json#/$defs/code"
+  },
+  "game": {
+   "$ref": "p2p-common.json#/$defs/game"
+  },
+  "expires": {
+   "$ref": "p2p-common.json#/$defs/expires"
+  }
+ }
+}

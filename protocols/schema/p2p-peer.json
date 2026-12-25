@@ -1,0 +1,175 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://tfnet.invalid/1/p2p-peer.json",
+ "title": "TF.Net 1 over libp2p: message of a /tfnet/1/peer stream (p2p.md §4)",
+ "type": "object",
+ "required": [
+  "type"
+ ],
+ "properties": {
+  "type": {
+   "enum": [
+    "match.commit",
+    "match.reveal",
+    "signal"
+   ]
+  }
+ },
+ "allOf": [
+  {
+   "if": {
+    "properties": {
+     "type": {
+      "const": "match.commit"
+     }
+    }
+   },
+   "then": {
+    "type": "object",
+    "required": [
+     "type",
+     "match",
+     "c"
+    ],
+    "properties": {
+     "type": {
+      "const": "match.commit"
+     },
+     "match": {
+      "$ref": "common.json#/$defs/uid"
+     },
+     "c": {
+      "$ref": "common.json#/$defs/b32"
+     }
+    }
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "type": {
+      "const": "match.reveal"
+     }
+    }
+   },
+   "then": {
+    "type": "object",
+    "required": [
+     "type",
+     "match",
+     "r"
+    ],
+    "properties": {
+     "type": {
+      "const": "match.reveal"
+     },
+     "match": {
+      "$ref": "common.json#/$defs/uid"
+     },
+     "r": {
+      "$ref": "common.json#/$defs/b32"
+     }
+    }
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "type": {
+      "const": "signal"
+     }
+    }
+   },
+   "then": {
+    "type": "object",
+    "required": [
+     "type",
+     "match",
+     "data"
+    ],
+    "properties": {
+     "type": {
+      "const": "signal"
+     },
+     "match": {
+      "$ref": "common.json#/$defs/uid"
+     },
+     "data": {
+      "anyOf": [
+       {
+        "type": "object",
+        "required": [
+         "type",
+         "sdp"
+        ],
+        "properties": {
+         "type": {
+          "enum": [
+           "offer",
+           "answer"
+          ]
+         },
+         "sdp": {
+          "type": "string",
+          "maxLength": 16000
+         }
+        },
+        "additionalProperties": false
+       },
+       {
+        "type": "object",
+        "required": [
+         "candidate"
+        ],
+        "properties": {
+         "candidate": {
+          "anyOf": [
+           {
+            "type": "object",
+            "required": [
+             "candidate"
+            ],
+            "properties": {
+             "candidate": {
+              "type": "string",
+              "maxLength": 1024
+             },
+             "sdpMid": {
+              "type": [
+               "string",
+               "null"
+              ]
+             },
+             "sdpMLineIndex": {
+              "type": [
+               "integer",
+               "null"
+              ]
+             },
+             "usernameFragment": {
+              "type": [
+               "string",
+               "null"
+              ]
+             }
+            }
+           },
+           {
+            "type": "null"
+           }
+          ]
+         }
+        },
+        "additionalProperties": false
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "description": "null: asks the lower peer for a new offer (p2p.md §4.4)"
+     }
+    }
+   }
+  }
+ ]
+}

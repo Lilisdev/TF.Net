@@ -1,0 +1,213 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://tfnet.invalid/1/p2p-topic.json",
+ "title": "TF.Net 1 over libp2p: message of a topic (p2p.md §2.3)",
+ "type": "object",
+ "required": [
+  "type"
+ ],
+ "properties": {
+  "type": {
+   "enum": [
+    "lobby.announce",
+    "lobby.closed",
+    "seek"
+   ]
+  }
+ },
+ "allOf": [
+  {
+   "if": {
+    "properties": {
+     "type": {
+      "const": "lobby.announce"
+     }
+    }
+   },
+   "then": {
+    "type": "object",
+    "required": [
+     "type",
+     "peer",
+     "expires",
+     "lobby",
+     "revision",
+     "name",
+     "tfnet",
+     "game",
+     "rules_hash",
+     "input",
+     "seats_used",
+     "seats",
+     "addrs"
+    ],
+    "properties": {
+     "type": {
+      "const": "lobby.announce"
+     },
+     "peer": {
+      "$ref": "p2p-common.json#/$defs/peer_id"
+     },
+     "expires": {
+      "$ref": "p2p-common.json#/$defs/expires"
+     },
+     "lobby": {
+      "$ref": "common.json#/$defs/uid"
+     },
+     "revision": {
+      "$ref": "common.json#/$defs/u32"
+     },
+     "name": {
+      "$ref": "common.json#/$defs/name"
+     },
+     "tfnet": {
+      "type": "integer",
+      "minimum": 1
+     },
+     "game": {
+      "$ref": "p2p-common.json#/$defs/game"
+     },
+     "rules_hash": {
+      "$ref": "common.json#/$defs/b32"
+     },
+     "rules": {
+      "$ref": "common.json#/$defs/opaque"
+     },
+     "input": {
+      "type": "object",
+      "required": [
+       "mode",
+       "tick_hz"
+      ],
+      "properties": {
+       "mode": {
+        "enum": [
+         "rollback",
+         "lockstep"
+        ]
+       },
+       "tick_hz": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 1000
+       }
+      }
+     },
+     "seats_used": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 64
+     },
+     "seats": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 64
+     },
+     "addrs": {
+      "$ref": "p2p-common.json#/$defs/addrs"
+     },
+     "player": {
+      "$ref": "p2p-common.json#/$defs/player"
+     }
+    }
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "type": {
+      "const": "lobby.closed"
+     }
+    }
+   },
+   "then": {
+    "type": "object",
+    "required": [
+     "type",
+     "peer",
+     "expires",
+     "lobby",
+     "revision"
+    ],
+    "properties": {
+     "type": {
+      "const": "lobby.closed"
+     },
+     "peer": {
+      "$ref": "p2p-common.json#/$defs/peer_id"
+     },
+     "expires": {
+      "$ref": "p2p-common.json#/$defs/expires"
+     },
+     "lobby": {
+      "$ref": "common.json#/$defs/uid"
+     },
+     "revision": {
+      "$ref": "common.json#/$defs/u32"
+     }
+    }
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "type": {
+      "const": "seek"
+     }
+    }
+   },
+   "then": {
+    "type": "object",
+    "required": [
+     "type",
+     "peer",
+     "expires",
+     "tfnet",
+     "game",
+     "rules_hash",
+     "players",
+     "nonce",
+     "addrs"
+    ],
+    "properties": {
+     "type": {
+      "const": "seek"
+     },
+     "peer": {
+      "$ref": "p2p-common.json#/$defs/peer_id"
+     },
+     "expires": {
+      "$ref": "p2p-common.json#/$defs/expires"
+     },
+     "tfnet": {
+      "type": "integer",
+      "minimum": 1
+     },
+     "game": {
+      "$ref": "p2p-common.json#/$defs/game"
+     },
+     "rules_hash": {
+      "$ref": "common.json#/$defs/b32"
+     },
+     "players": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 64
+     },
+     "level": {
+      "type": "integer"
+     },
+     "nonce": {
+      "$ref": "common.json#/$defs/b16"
+     },
+     "addrs": {
+      "$ref": "p2p-common.json#/$defs/addrs"
+     },
+     "player": {
+      "$ref": "p2p-common.json#/$defs/player"
+     }
+    }
+   }
+  }
+ ]
+}

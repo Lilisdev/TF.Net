@@ -1,0 +1,88 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://tfnet.invalid/1/p2p-common.json",
+ "title": "TF.Net 1 over libp2p: shared definitions",
+ "$defs": {
+  "peer_id": {
+   "type": "string",
+   "pattern": "^[1-9A-HJ-NP-Za-km-z]{40,64}$",
+   "description": "libp2p PeerId, usual text form (base58btc)"
+  },
+  "game": {
+   "allOf": [
+    {
+     "$ref": "common.json#/$defs/game"
+    },
+    {
+     "properties": {
+      "id": {
+       "pattern": "^[a-z0-9-]{1,32}$"
+      }
+     }
+    }
+   ],
+   "description": "p2p.md §2.2: the id is part of a topic"
+  },
+  "expires": {
+   "type": "string",
+   "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(\\.[0-9]{1,9})?(Z|[+-][0-9]{2}:[0-9]{2})$"
+  },
+  "addrs": {
+   "type": "array",
+   "maxItems": 3,
+   "items": {
+    "type": "string",
+    "minLength": 1,
+    "maxLength": 512,
+    "pattern": "^/"
+   },
+   "description": "multiaddrs (p2p.md §2.4)"
+  },
+  "code": {
+   "type": "string",
+   "pattern": "^[ABCDEFGHJKMNPQRSTUVWXYZ23456789]{6,16}$",
+   "description": "protocol.md §5.1"
+  },
+  "queue": {
+   "type": "string",
+   "pattern": "^[a-z0-9_-]{1,32}$"
+  },
+  "player": {
+   "type": "object",
+   "required": [
+    "player_id",
+    "key",
+    "sig"
+   ],
+   "properties": {
+    "player_id": {
+     "$ref": "common.json#/$defs/hex128"
+    },
+    "key": {
+     "$ref": "common.json#/$defs/key"
+    },
+    "sig": {
+     "$ref": "common.json#/$defs/sig"
+    }
+   }
+  },
+  "input": {
+   "allOf": [
+    {
+     "$ref": "common.json#/$defs/input"
+    },
+    {
+     "properties": {
+      "exchange": {
+       "enum": [
+        "tfnet",
+        "game"
+       ],
+       "description": "absent = tfnet (p2p.md §4.3)"
+      }
+     }
+    }
+   ]
+  }
+ }
+}

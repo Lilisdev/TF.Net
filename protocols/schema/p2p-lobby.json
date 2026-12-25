@@ -1,0 +1,810 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://tfnet.invalid/1/p2p-lobby.json",
+ "title": "TF.Net 1 over libp2p: message of a /tfnet/1/lobby stream, either way (p2p.md §3.3)",
+ "type": "object",
+ "required": [
+  "type"
+ ],
+ "properties": {
+  "type": {
+   "enum": [
+    "error",
+    "hello",
+    "identified",
+    "identify",
+    "leaderboard.get",
+    "lobby.join",
+    "lobby.leave",
+    "lobby.left",
+    "lobby.spectate",
+    "lobby.state",
+    "lobby.update",
+    "match.abort",
+    "match.desync",
+    "match.drop",
+    "match.end",
+    "match.go",
+    "match.peer_silent",
+    "match.prepare",
+    "match.propose",
+    "match.ready",
+    "match.reject",
+    "match.result",
+    "match.start",
+    "ok",
+    "profile.get",
+    "queue.join",
+    "queue.leave",
+    "relay.open",
+    "seat.bot",
+    "seat.clear",
+    "seat.kick",
+    "seat.update",
+    "turn.request",
+    "welcome"
+   ]
+  }
+ },
+ "allOf": [
+  {
+   "if": {
+    "properties": {
+     "type": {
+      "const": "hello"
+     }
+    }
+   },
+   "then": {
+    "type": "object",
+    "required": [
+     "type",
+     "tfnet",
+     "game",
+     "addrs",
+     "nonce"
+    ],
+    "properties": {
+     "type": {
+      "const": "hello"
+     },
+     "tfnet": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+       "type": "integer",
+       "minimum": 1
+      }
+     },
+     "game": {
+      "$ref": "p2p-common.json#/$defs/game"
+     },
+     "addrs": {
+      "$ref": "p2p-common.json#/$defs/addrs"
+     },
+     "nonce": {
+      "$ref": "common.json#/$defs/b16"
+     },
+     "resume": {
+      "anyOf": [
+       {
+        "$ref": "common.json#/$defs/uid"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "description": "the lobby whose stream was cut (p2p.md §4.4)"
+     }
+    }
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "type": {
+      "const": "welcome"
+     }
+    }
+   },
+   "then": {
+    "type": "object",
+    "required": [
+     "type",
+     "tfnet",
+     "challenge"
+    ],
+    "properties": {
+     "type": {
+      "const": "welcome"
+     },
+     "tfnet": {
+      "type": "integer",
+      "minimum": 1
+     },
+     "challenge": {
+      "$ref": "common.json#/$defs/b32"
+     }
+    }
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "type": {
+      "const": "match.propose"
+     }
+    }
+   },
+   "then": {
+    "type": "object",
+    "required": [
+     "type",
+     "queue",
+     "lobby",
+     "code",
+     "rules",
+     "input",
+     "players"
+    ],
+    "properties": {
+     "type": {
+      "const": "match.propose"
+     },
+     "queue": {
+      "$ref": "p2p-common.json#/$defs/queue"
+     },
+     "lobby": {
+      "$ref": "common.json#/$defs/uid"
+     },
+     "code": {
+      "$ref": "p2p-common.json#/$defs/code"
+     },
+     "rules": {
+      "$ref": "common.json#/$defs/opaque"
+     },
+     "input": {
+      "$ref": "p2p-common.json#/$defs/input"
+     },
+     "players": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 64
+     }
+    }
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "type": {
+      "const": "lobby.join"
+     }
+    }
+   },
+   "then": {
+    "type": "object",
+    "required": [
+     "type",
+     "lobby",
+     "players"
+    ],
+    "properties": {
+     "type": {
+      "const": "lobby.join"
+     },
+     "id": {
+      "$ref": "common.json#/$defs/u32"
+     },
+     "lobby": {
+      "$ref": "common.json#/$defs/uid"
+     },
+     "code": {
+      "$ref": "p2p-common.json#/$defs/code"
+     },
+     "players": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 16,
+      "items": {
+       "type": "object",
+       "required": [
+        "local"
+       ],
+       "properties": {
+        "local": {
+         "type": "integer",
+         "minimum": 0,
+         "maximum": 15
+        },
+        "identified": {
+         "type": "boolean"
+        },
+        "name": {
+         "$ref": "common.json#/$defs/name"
+        },
+        "ready": {
+         "type": "boolean",
+         "description": "absent = true in a queue lobby (p2p.md §5)"
+        }
+       },
+       "additionalProperties": false
+      }
+     }
+    }
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "type": {
+      "const": "lobby.state"
+     }
+    }
+   },
+   "then": {
+    "allOf": [
+     {
+      "$ref": "server.json"
+     },
+     {
+      "properties": {
+       "input": {
+        "$ref": "p2p-common.json#/$defs/input"
+       },
+       "rules_hash": {
+        "$ref": "common.json#/$defs/b32"
+       }
+      }
+     }
+    ]
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "type": {
+      "const": "lobby.left"
+     }
+    }
+   },
+   "then": {
+    "allOf": [
+     {
+      "$ref": "server.json"
+     },
+     {
+      "properties": {
+       "next": {
+        "type": "object",
+        "required": [
+         "peer",
+         "addrs",
+         "lobby",
+         "code"
+        ],
+        "properties": {
+         "peer": {
+          "$ref": "p2p-common.json#/$defs/peer_id"
+         },
+         "addrs": {
+          "$ref": "p2p-common.json#/$defs/addrs"
+         },
+         "lobby": {
+          "$ref": "common.json#/$defs/uid"
+         },
+         "code": {
+          "$ref": "p2p-common.json#/$defs/code"
+         }
+        },
+        "description": "another lobby of the queue (p2p.md §5)"
+       }
+      }
+     }
+    ]
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "type": {
+      "const": "match.prepare"
+     }
+    }
+   },
+   "then": {
+    "type": "object",
+    "required": [
+     "type",
+     "match",
+     "seed",
+     "game",
+     "rules",
+     "rules_hash",
+     "seats",
+     "peers",
+     "input",
+     "link",
+     "self",
+     "addrs"
+    ],
+    "properties": {
+     "type": {
+      "const": "match.prepare"
+     },
+     "match": {
+      "$ref": "common.json#/$defs/uid"
+     },
+     "seed": {
+      "type": "null"
+     },
+     "game": {
+      "$ref": "p2p-common.json#/$defs/game"
+     },
+     "rules": {
+      "$ref": "common.json#/$defs/opaque"
+     },
+     "rules_hash": {
+      "$ref": "common.json#/$defs/b32"
+     },
+     "seats": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+       "$ref": "common.json#/$defs/seat"
+      }
+     },
+     "peers": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+       "allOf": [
+        {
+         "$ref": "common.json#/$defs/peer"
+        },
+        {
+         "required": [
+          "peer_id"
+         ],
+         "properties": {
+          "peer_id": {
+           "$ref": "p2p-common.json#/$defs/peer_id"
+          }
+         }
+        }
+       ]
+      }
+     },
+     "input": {
+      "$ref": "p2p-common.json#/$defs/input"
+     },
+     "link": {
+      "type": "object",
+      "required": [
+       "relay",
+       "direct"
+      ],
+      "properties": {
+       "relay": {
+        "const": false
+       },
+       "direct": {
+        "const": true
+       }
+      }
+     },
+     "self": {
+      "anyOf": [
+       {
+        "$ref": "common.json#/$defs/peer_no"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "addrs": {
+      "type": "object",
+      "propertyNames": {
+       "pattern": "^(0|[1-9][0-9]?)$"
+      },
+      "additionalProperties": {
+       "$ref": "p2p-common.json#/$defs/addrs"
+      }
+     }
+    }
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "type": {
+      "const": "match.go"
+     }
+    }
+   },
+   "then": {
+    "type": "object",
+    "required": [
+     "type",
+     "match",
+     "agreements"
+    ],
+    "properties": {
+     "type": {
+      "const": "match.go"
+     },
+     "match": {
+      "$ref": "common.json#/$defs/uid"
+     },
+     "agreements": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 64,
+      "items": {
+       "$ref": "common.json#/$defs/b32"
+      },
+      "description": "in peer order"
+     }
+    }
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "type": {
+      "const": "match.result"
+     }
+    }
+   },
+   "then": {
+    "type": "object",
+    "required": [
+     "type",
+     "match",
+     "outcome",
+     "places"
+    ],
+    "properties": {
+     "type": {
+      "const": "match.result"
+     },
+     "id": {
+      "$ref": "common.json#/$defs/u32"
+     },
+     "match": {
+      "$ref": "common.json#/$defs/uid"
+     },
+     "tick": {
+      "$ref": "common.json#/$defs/u32"
+     },
+     "outcome": {
+      "$ref": "common.json#/$defs/opaque"
+     },
+     "places": {
+      "$ref": "common.json#/$defs/places"
+     },
+     "state_hash": {
+      "$ref": "common.json#/$defs/b8"
+     }
+    }
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "type": {
+      "const": "match.end"
+     }
+    }
+   },
+   "then": {
+    "allOf": [
+     {
+      "$ref": "server.json"
+     },
+     {
+      "properties": {
+       "rated": {
+        "const": false
+       }
+      },
+      "not": {
+       "required": [
+        "replay"
+       ]
+      }
+     }
+    ]
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "type": {
+      "const": "identify"
+     }
+    }
+   },
+   "then": {
+    "$ref": "client.json"
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "type": {
+      "const": "leaderboard.get"
+     }
+    }
+   },
+   "then": {
+    "$ref": "client.json"
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "type": {
+      "const": "lobby.leave"
+     }
+    }
+   },
+   "then": {
+    "$ref": "client.json"
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "type": {
+      "const": "lobby.spectate"
+     }
+    }
+   },
+   "then": {
+    "$ref": "client.json"
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "type": {
+      "const": "lobby.update"
+     }
+    }
+   },
+   "then": {
+    "$ref": "client.json"
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "type": {
+      "const": "match.desync"
+     }
+    }
+   },
+   "then": {
+    "$ref": "client.json"
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "type": {
+      "const": "match.peer_silent"
+     }
+    }
+   },
+   "then": {
+    "$ref": "client.json"
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "type": {
+      "const": "match.ready"
+     }
+    }
+   },
+   "then": {
+    "$ref": "client.json"
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "type": {
+      "const": "match.reject"
+     }
+    }
+   },
+   "then": {
+    "$ref": "client.json"
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "type": {
+      "const": "match.start"
+     }
+    }
+   },
+   "then": {
+    "$ref": "client.json"
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "type": {
+      "const": "profile.get"
+     }
+    }
+   },
+   "then": {
+    "$ref": "client.json"
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "type": {
+      "const": "queue.join"
+     }
+    }
+   },
+   "then": {
+    "$ref": "client.json"
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "type": {
+      "const": "queue.leave"
+     }
+    }
+   },
+   "then": {
+    "$ref": "client.json"
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "type": {
+      "const": "relay.open"
+     }
+    }
+   },
+   "then": {
+    "$ref": "client.json"
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "type": {
+      "const": "seat.bot"
+     }
+    }
+   },
+   "then": {
+    "$ref": "client.json"
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "type": {
+      "const": "seat.clear"
+     }
+    }
+   },
+   "then": {
+    "$ref": "client.json"
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "type": {
+      "const": "seat.kick"
+     }
+    }
+   },
+   "then": {
+    "$ref": "client.json"
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "type": {
+      "const": "seat.update"
+     }
+    }
+   },
+   "then": {
+    "$ref": "client.json"
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "type": {
+      "const": "turn.request"
+     }
+    }
+   },
+   "then": {
+    "$ref": "client.json"
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "type": {
+      "const": "error"
+     }
+    }
+   },
+   "then": {
+    "$ref": "server.json"
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "type": {
+      "const": "identified"
+     }
+    }
+   },
+   "then": {
+    "$ref": "server.json"
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "type": {
+      "const": "match.abort"
+     }
+    }
+   },
+   "then": {
+    "$ref": "server.json"
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "type": {
+      "const": "match.drop"
+     }
+    }
+   },
+   "then": {
+    "$ref": "server.json"
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "type": {
+      "const": "ok"
+     }
+    }
+   },
+   "then": {
+    "$ref": "server.json"
+   }
+  }
+ ]
+}

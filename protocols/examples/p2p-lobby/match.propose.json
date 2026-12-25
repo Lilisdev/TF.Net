@@ -1,0 +1,22 @@
+{
+  "type": "match.propose",
+  "queue": "casual",
+  "lobby": "FBQUFBQUFBQUFBQUFBQUFA",
+  "code": "K7QX2P",
+  "rules": {
+    "mode": "versus",
+    "map": 3,
+    "rounds": 5
+  },
+  "input": {
+    "mode": "rollback",
+    "tick_hz": 60,
+    "input_bytes": 2,
+    "neutral": "AAA",
+    "delay": 2,
+    "max_prediction": 8,
+    "state_every": 60,
+    "exchange": "game"
+  },
+  "players": 1
+}

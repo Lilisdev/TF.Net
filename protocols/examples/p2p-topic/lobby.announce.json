@@ -1,0 +1,34 @@
+{
+  "type": "lobby.announce",
+  "peer": "12D3KooWDV4V1X5QkfikBJLYfjPUVs2anVr3Zzet5K6wuR42y57W",
+  "expires": "2026-12-22T10:00:30Z",
+  "lobby": "AQEBAQEBAQEBAQEBAQEBAQ",
+  "revision": 4,
+  "name": "LILI'S ROOM",
+  "tfnet": 1,
+  "game": {
+    "id": "example-game",
+    "version": "1.4",
+    "build": "b7c1e0"
+  },
+  "rules_hash": "NCPIEHf7MzQwI_Jz2U5gxKZfjCq_b5PVGshweUe88n8",
+  "rules": {
+    "mode": "versus",
+    "map": 3,
+    "rounds": 5
+  },
+  "input": {
+    "mode": "rollback",
+    "tick_hz": 60
+  },
+  "seats_used": 1,
+  "seats": 4,
+  "addrs": [
+    "/dns4/relay.example/tcp/443/wss/p2p/12D3KooWEyoppNCUx8Yx66oV9fJnriXwCcXwDDUA2kj6vnc6iDEp/p2p-circuit/p2p/12D3KooWDV4V1X5QkfikBJLYfjPUVs2anVr3Zzet5K6wuR42y57W"
+  ],
+  "player": {
+    "player_id": "f2282c439f0c5b118568eb86127461c0",
+    "key": "BCM8Cq3MeKtbMCVdT10gnshllNPB1n9HNFHV-rkshqfw0ReUxQ-6unm4M9ADOpeF-HBrHrwQmaIVyeGbsZr5mD0",
+    "sig": "lDPxoj6BuS_vZ4iqHhPb90dvR_zAZHarfi5IMPt6PrL-eGIRxqCXMSz6xpqNHb4qJUY5-Sc0AuRXO58iNAIxqg"
+  }
+}

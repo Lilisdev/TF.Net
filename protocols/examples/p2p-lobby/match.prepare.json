@@ -1,0 +1,81 @@
+{
+  "type": "match.prepare",
+  "match": "FRUVFRUVFRUVFRUVFRUVFQ",
+  "seed": null,
+  "game": {
+    "id": "example-game",
+    "version": "1.4",
+    "build": "b7c1e0"
+  },
+  "rules": {
+    "mode": "versus",
+    "map": 3,
+    "rounds": 5
+  },
+  "rules_hash": "NCPIEHf7MzQwI_Jz2U5gxKZfjCq_b5PVGshweUe88n8",
+  "seats": [
+    {
+      "seat": 0,
+      "kind": "human",
+      "device": "d1",
+      "name": "LILI",
+      "local": 0,
+      "choice": {
+        "character": 2
+      },
+      "ready": true
+    },
+    {
+      "seat": 1,
+      "kind": "human",
+      "device": "d2",
+      "name": "ROBIN",
+      "local": 0,
+      "choice": {
+        "character": 0
+      },
+      "ready": true
+    }
+  ],
+  "peers": [
+    {
+      "peer": 0,
+      "device": "d1",
+      "seats": [
+        0
+      ],
+      "peer_id": "12D3KooWDV4V1X5QkfikBJLYfjPUVs2anVr3Zzet5K6wuR42y57W"
+    },
+    {
+      "peer": 1,
+      "device": "d2",
+      "seats": [
+        1
+      ],
+      "peer_id": "12D3KooWCQD19hyVDN7aWRBQWq84BRLBjj3a9Ve8ykFzyUd2UgUF"
+    }
+  ],
+  "input": {
+    "mode": "rollback",
+    "tick_hz": 60,
+    "input_bytes": 2,
+    "neutral": "AAA",
+    "delay": 2,
+    "max_prediction": 8,
+    "state_every": 60,
+    "exchange": "game"
+  },
+  "link": {
+    "relay": false,
+    "direct": true
+  },
+  "self": 1,
+  "addrs": {
+    "0": [
+      "/dns4/relay.example/tcp/443/wss/p2p/12D3KooWEyoppNCUx8Yx66oV9fJnriXwCcXwDDUA2kj6vnc6iDEp/p2p-circuit/p2p/12D3KooWDV4V1X5QkfikBJLYfjPUVs2anVr3Zzet5K6wuR42y57W"
+    ],
+    "1": [
+      "/dns4/relay.example/tcp/443/wss/p2p/12D3KooWEyoppNCUx8Yx66oV9fJnriXwCcXwDDUA2kj6vnc6iDEp/p2p-circuit/p2p/12D3KooWCQD19hyVDN7aWRBQWq84BRLBjj3a9Ve8ykFzyUd2UgUF"
+    ]
+  }
+}

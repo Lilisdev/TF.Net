@@ -1,0 +1,12 @@
+{
+  "type": "lobby.join",
+  "lobby": "FBQUFBQUFBQUFBQUFBQUFA",
+  "code": "K7QX2P",
+  "players": [
+    {
+      "local": 0,
+      "name": "ROBIN",
+      "ready": false
+    }
+  ]
+}

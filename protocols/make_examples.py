@@ -4,7 +4,7 @@
 Vectors use fixed test keys, so anyone can recompute them. Never use these keys elsewhere."""
 import base64, hashlib, hmac, json, sys
 from pathlib import Path
-from cryptography.hazmat.primitives.asymmetric import ec
+from cryptography.hazmat.primitives.asymmetric import ec, ed25519
 from cryptography.hazmat.primitives.asymmetric.utils import decode_dss_signature
 from cryptography.hazmat.primitives import hashes, serialization
 
@@ -155,5 +155,86 @@ write('vectors/vectors.json', {
               "forwarded_from_0_hex": (bytes([0x54, 0x4E, 1, 2, 0]) + datagram_input).hex(),
               "bye_hex": (bytes([0x54, 0x4E, 1, 3]) + bytes(range(16))).hex()},
     "canonical_refused": ['{"a":1,"a":2}', '{"a":"\\ud800"}', '[1e400]', '[9007199254740993]'],
+})
+
+# Over libp2p (p2p.md): three devices, two of them in a match. Only the messages that differ from protocol.md's have an example here.
+B58 = '123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz'
+
+
+def base58(raw):
+    n, text = int.from_bytes(raw, 'big'), ''
+    while n:
+        n, d = divmod(n, 58)
+        text = B58[d] + text
+    return '1' * (len(raw) - len(raw.lstrip(b'\0'))) + text
+
+
+def device(seed):
+    """(PeerId as text, its multihash bytes) of an Ed25519 test key: identity multihash of the protobuf public key."""
+    k = ed25519.Ed25519PrivateKey.from_private_bytes(hashlib.sha256(seed).digest())
+    pub = k.public_key().public_bytes(serialization.Encoding.Raw, serialization.PublicFormat.Raw)
+    raw = b'\x00\x24\x08\x01\x12\x20' + pub
+    return base58(raw), raw
+
+
+(host_id, host_raw), (guest_id, guest_raw) = device(b'tfnet1 test device 0 - do not use'), device(b'tfnet1 test device 1 - do not use')
+node_id = '12D3KooWEyoppNCUx8Yx66oV9fJnriXwCcXwDDUA2kj6vnc6iDEp'
+relay = f'/dns4/relay.example/tcp/443/wss/p2p/{node_id}/p2p-circuit/p2p/'
+expires, code2 = '2026-12-22T10:00:30Z', 'K7QX2P'
+seek_nonce, seek_nonce2 = (hashlib.sha256(x).digest()[:16] for x in (b'seek nonce 0', b'seek nonce 1'))
+sha = lambda *parts: hashlib.sha256(b''.join(parts)).digest()
+rank = lambda n, raw: sha(n, raw)
+inp2 = {**inp, 'exchange': 'game'}
+lobby2, match2 = uid(20), uid(21)
+seats2 = [{"seat": 0, "kind": "human", "device": "d1", "name": "LILI", "local": 0, "choice": {"character": 2}, "ready": True},
+          {"seat": 1, "kind": "human", "device": "d2", "name": "ROBIN", "local": 0, "choice": {"character": 0}, "ready": True}]
+peers2 = [{"peer": 0, "device": "d1", "seats": [0], "peer_id": host_id}, {"peer": 1, "device": "d2", "seats": [1], "peer_id": guest_id}]
+r2 = [hashlib.sha256(b'reveal 0').digest(), hashlib.sha256(b'reveal 1').digest()]
+commits = [sha(b'tfnet1/commit\n', match2.encode(), raw, r) for raw, r in zip((host_raw, guest_raw), r2)]
+seed2 = str(int.from_bytes(sha(b'tfnet1/seed\n', *r2)[:8], 'big'))
+doc2 = {"game": game, "input": inp2, "match": match2, "peers": peers2, "rules_hash": rules_hash, "seats": seats2, "seed": seed2, "tfnet": 1}
+agree2 = sha(b'tfnet1/match\n', canonical(doc2))
+player_sig = sign(player_k, b'tfnet1/p2p-player\n' + host_id.encode() + b'\n' + expires.encode())
+identify_signed = b'tfnet1/p2p-identify\n' + host_raw + guest_raw + challenge
+
+write('examples/p2p-topic/lobby.announce.json', {"type": "lobby.announce", "peer": host_id, "expires": expires, "lobby": uid(1), "revision": 4, "name": "LILI'S ROOM", "tfnet": 1,
+    "game": game, "rules_hash": rules_hash, "rules": rules, "input": {"mode": "rollback", "tick_hz": 60}, "seats_used": 1, "seats": 4, "addrs": [relay + host_id],
+    "player": {"player_id": player_id, "key": b64(player_pub), "sig": b64(player_sig)}})
+write('examples/p2p-topic/lobby.closed.json', {"type": "lobby.closed", "peer": host_id, "expires": expires, "lobby": uid(1), "revision": 5})
+write('examples/p2p-topic/seek.json', {"type": "seek", "peer": host_id, "expires": expires, "tfnet": 1, "game": game, "rules_hash": rules_hash, "players": 1, "level": 1080, "nonce": b64(seek_nonce), "addrs": [relay + host_id]})
+write('examples/p2p-lobby/hello.json', {"type": "hello", "tfnet": [1], "game": game, "addrs": [relay + host_id], "nonce": b64(seek_nonce)})
+write('examples/p2p-lobby/welcome.json', {"type": "welcome", "tfnet": 1, "challenge": b64(challenge)})
+write('examples/p2p-lobby/match.propose.json', {"type": "match.propose", "queue": "casual", "lobby": lobby2, "code": code2, "rules": rules, "input": inp2, "players": 1})
+write('examples/p2p-lobby/lobby.join.json', {"type": "lobby.join", "lobby": lobby2, "code": code2, "players": [{"local": 0, "name": "ROBIN", "ready": False}]})
+write('examples/p2p-lobby/lobby.state.json', {"type": "lobby.state", "lobby": lobby2, "revision": 1, "you": "d2", "host": "d1", "visibility": "private", "code": code2, "rules": rules, "rules_hash": rules_hash,
+    "input": inp2, "seats": [{**seats2[0], "ready": False}, {**seats2[1], "ready": False}], "spectators": 0})
+write('examples/p2p-lobby/lobby.left.json', {"type": "lobby.left", "lobby": lobby2, "reason": "closed", "next": {"peer": host_id, "addrs": [relay + host_id], "lobby": uid(22), "code": "ABCDEF"}})
+write('examples/p2p-lobby/match.prepare.json', {"type": "match.prepare", "match": match2, "seed": None, "game": game, "rules": rules, "rules_hash": rules_hash, "seats": seats2, "peers": peers2, "input": inp2,
+    "link": {"relay": False, "direct": True}, "self": 1, "addrs": {"0": [relay + host_id], "1": [relay + guest_id]}})
+write('examples/p2p-lobby/match.go.json', {"type": "match.go", "match": match2, "agreements": [b64(agree2)] * 2})
+write('examples/p2p-lobby/match.result.json', {"type": "match.result", "match": match2, "outcome": {"winner": 0}, "places": [{"seat": 0, "place": 1}, {"seat": 1, "place": 2}]})
+write('examples/p2p-lobby/match.end.json', {"type": "match.end", "match": match2, "outcome": {"winner": 0}, "places": [{"seat": 0, "place": 1}, {"seat": 1, "place": 2}], "rated": False})
+write('examples/p2p-peer/match.commit.json', {"type": "match.commit", "match": match2, "c": b64(commits[1])})
+write('examples/p2p-peer/match.reveal.json', {"type": "match.reveal", "match": match2, "r": b64(r2[1])})
+write('examples/p2p-peer/signal.json', {"type": "signal", "match": match2, "data": {"type": "offer", "sdp": "v=0…"}})
+invitation = {"v": 1, "peer": host_id, "addrs": [relay + host_id], "lobby": uid(1), "code": code2, "game": game, "expires": expires}
+write('examples/p2p-invitation/invitation.json', invitation)
+
+tag2 = sha(match2.encode())[:4]
+write('vectors/p2p.json', {
+    "note": "Test keys only. Bytes are hex; a PeerId is hashed as its multihash bytes and written in JSON as its usual text.",
+    "devices": [{"peer_id": host_id, "multihash_hex": host_raw.hex()}, {"peer_id": guest_id, "multihash_hex": guest_raw.hex()}],
+    "seed": {"match": match2, "r": [b64(r) for r in r2], "c": [b64(c) for c in commits], "seed": seed2,
+             "with_reveals_swapped": str(int.from_bytes(sha(b'tfnet1/seed\n', *reversed(r2))[:8], 'big'))},
+    "agreement": {"object": doc2, "canonical": canonical(doc2).decode(), "agreement": b64(agree2)},
+    "rank": {"seeks": [{"peer_id": host_id, "nonce": b64(seek_nonce), "rank_hex": rank(seek_nonce, host_raw).hex()},
+                       {"peer_id": guest_id, "nonce": b64(seek_nonce2), "rank_hex": rank(seek_nonce2, guest_raw).hex()}],
+             "proposes": min((rank(seek_nonce, host_raw), host_id), (rank(seek_nonce2, guest_raw), guest_id))[1]},
+    "player": {"peer": host_id, "expires": expires, "key": b64(player_pub), "player_id": player_id, "sig": b64(player_sig)},
+    "identify": {"host": host_id, "device": guest_id, "challenge": b64(challenge), "key": b64(player_pub), "signed_hex": identify_signed.hex(), "signature": b64(sign(player_k, identify_signed))},
+    "invitation": {"object": invitation, "fragment": "#tfnet-p2p=" + b64(json.dumps(invitation, separators=(',', ':')).encode())},
+    "datagram_game": {"match": match2, "from": 1, "stream": 1, "payload_hex": "c0ffee", "bytes_hex": (bytes([1, 7]) + tag2 + bytes([1, 1]) + bytes.fromhex('c0ffee')).hex()},
+    "datagram_ping": {"match": match2, "from": 0, "nonce": 7, "sent_ms": 1000, "bytes_hex": (bytes([1, 4]) + tag2 + bytes([0]) + (7).to_bytes(4, 'big') + (1000).to_bytes(4, 'big')).hex(),
+                      "pong_hex": (bytes([1, 5]) + tag2 + bytes([1]) + (7).to_bytes(4, 'big') + (1000).to_bytes(4, 'big')).hex()},
 })
 print('examples and vectors written')

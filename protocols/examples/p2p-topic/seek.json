@@ -1,0 +1,18 @@
+{
+  "type": "seek",
+  "peer": "12D3KooWDV4V1X5QkfikBJLYfjPUVs2anVr3Zzet5K6wuR42y57W",
+  "expires": "2026-12-22T10:00:30Z",
+  "tfnet": 1,
+  "game": {
+    "id": "example-game",
+    "version": "1.4",
+    "build": "b7c1e0"
+  },
+  "rules_hash": "NCPIEHf7MzQwI_Jz2U5gxKZfjCq_b5PVGshweUe88n8",
+  "players": 1,
+  "level": 1080,
+  "nonce": "6hMHMBSZvF4aIxjye4bD0A",
+  "addrs": [
+    "/dns4/relay.example/tcp/443/wss/p2p/12D3KooWEyoppNCUx8Yx66oV9fJnriXwCcXwDDUA2kj6vnc6iDEp/p2p-circuit/p2p/12D3KooWDV4V1X5QkfikBJLYfjPUVs2anVr3Zzet5K6wuR42y57W"
+  ]
+}

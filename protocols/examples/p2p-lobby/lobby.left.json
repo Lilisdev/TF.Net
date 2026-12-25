@@ -1,0 +1,13 @@
+{
+  "type": "lobby.left",
+  "lobby": "FBQUFBQUFBQUFBQUFBQUFA",
+  "reason": "closed",
+  "next": {
+    "peer": "12D3KooWDV4V1X5QkfikBJLYfjPUVs2anVr3Zzet5K6wuR42y57W",
+    "addrs": [
+      "/dns4/relay.example/tcp/443/wss/p2p/12D3KooWEyoppNCUx8Yx66oV9fJnriXwCcXwDDUA2kj6vnc6iDEp/p2p-circuit/p2p/12D3KooWDV4V1X5QkfikBJLYfjPUVs2anVr3Zzet5K6wuR42y57W"
+    ],
+    "lobby": "FhYWFhYWFhYWFhYWFhYWFg",
+    "code": "ABCDEF"
+  }
+}
